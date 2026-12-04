@@ -1,0 +1,16 @@
+{
+  "title": "Trap Beat",
+  "phrase": "trap beat",
+  "summary": "5 drum tracks (kick, clap, closed hat, open hat, perc) in a summing stack, 8 bars, loop on, kit Trap Heat",
+  "tempo": 140,
+  "tracks": 5,
+  "validated_by_ear": true,
+  "source": "140 BPM counted in half-time, clap on beat 3 (step 9), grids A B A B A B A V. Kit Trap Heat. Hi-hat rolls: B has three 32nd notes just before the clap of beat 3, V fills beat 4 with eight 32nd notes in crescendo. The positions of the rolls are our own proposals. No pitched-down roll, no triplets, no 808. Validated by ear on 4 December 2026.",
+  "into": {
+    "midi": "trap-beat.mid",
+    "patch": "Trap Heat"
+  },
+  "genre": "trap",
+  "part": "beat",
+  "validated_on": "2026-12-04"
+}

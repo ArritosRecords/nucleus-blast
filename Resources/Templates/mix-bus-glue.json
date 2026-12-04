@@ -1,0 +1,20 @@
+{
+  "title": "Mix Bus Glue",
+  "phrase": "mix bus glue",
+  "summary": "a glue Compressor (Vintage VCA, 2:1, attack 30 ms, release 100 ms, threshold -12 dB) and a Limiter (ceiling -1 dB) on the Stereo Out",
+  "validated_by_ear": false,
+  "steps": [
+    {"command": "panel", "params": {"name": "Mixer", "on": true}},
+    {"command": "insert", "params": {"strip": "Stereo Out", "path": "Dynamics > Compressor"}},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Circuit Type", "option": "Vintage VCA"}},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Ratio", "display": 2}},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Attack", "display": 30}, "optional": true},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Release", "display": 100}, "optional": true},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Threshold", "display": -12}},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Auto Gain", "option": "Off"}},
+    {"command": "close", "params": {"track": "$strip", "slot": "$slot"}},
+    {"command": "insert", "params": {"strip": "Stereo Out", "path": "Dynamics > Limiter"}},
+    {"command": "set", "params": {"track": "$strip", "slot": "$slot", "param": "Output Level", "display": -1}},
+    {"command": "close", "params": {"track": "$strip", "slot": "$slot"}}
+  ]
+}

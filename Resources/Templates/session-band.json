@@ -1,0 +1,12 @@
+{
+  "title": "Session Band",
+  "phrase": "session band",
+  "aliases": ["band", "session players"],
+  "summary": "Logic's three Session Players in one sentence: a Drummer, a Bass Player and a Keyboard Player, each with an 8-bar region that follows the chords of the project",
+  "tracks": 3,
+  "steps": [
+    {"command": "new_tracks", "params": {"type": "session_player", "kind": "Drummer", "count": 1}},
+    {"command": "new_tracks", "params": {"type": "session_player", "kind": "Bass Player", "count": 1}},
+    {"command": "new_tracks", "params": {"type": "session_player", "kind": "Keyboard Player", "count": 1}}
+  ]
+}

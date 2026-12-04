@@ -1,0 +1,32 @@
+{
+  "title": "Vocal Setup",
+  "phrase": "vocal setup",
+  "summary": "one audio track with the Natural Vocal patch (EQ, compressor), ready to record",
+  "tracks": 1,
+  "steps": [
+    {
+      "command": "new_tracks",
+      "params": {
+        "type": "audio",
+        "kind": "Mic or Line",
+        "count": 1
+      }
+    },
+    {
+      "command": "instrument",
+      "params": {
+        "name": "Natural Vocal",
+        "track_name": "$created"
+      }
+    },
+    {
+      "command": "arm",
+      "params": {
+        "track_index": "$track",
+        "strip": "Natural Vocal",
+        "on": true
+      },
+      "optional": true
+    }
+  ]
+}

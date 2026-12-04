@@ -1,0 +1,16 @@
+{
+  "title": "Hip-Hop Beat",
+  "phrase": "hip-hop beat",
+  "summary": "5 drum tracks (kick, snare, closed hat, open hat, ghosts) in a summing stack, 8 bars, loop on, kit Mixed Boom Bap",
+  "tempo": 92,
+  "tracks": 5,
+  "validated_by_ear": true,
+  "source": "Grids A B A B A B A V at 92 BPM, with 56% swing on the sixteenth notes of every track (documented range: 54 to 58). Kit Mixed Boom Bap. Validated by ear on 4 December 2026.",
+  "into": {
+    "midi": "hip-hop-beat.mid",
+    "patch": "Mixed Boom Bap"
+  },
+  "genre": "hip-hop",
+  "part": "beat",
+  "validated_on": "2026-12-04"
+}

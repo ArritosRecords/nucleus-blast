@@ -1,0 +1,16 @@
+{
+  "title": "Techno Beat",
+  "phrase": "techno beat",
+  "summary": "5 drum tracks (kick, rumble, closed hat, open hat, rim) in a summing stack, 8 bars, loop on, kit Dark Arts",
+  "tempo": 132,
+  "tracks": 5,
+  "validated_by_ear": true,
+  "source": "Grids A B A B A B A V at 132 BPM. Kit Dark Arts. 54% swing on the closed hi-hat only. Every grid is our own proposal (no source gives a written grid). Validated by ear on 4 December 2026.",
+  "into": {
+    "midi": "techno-beat.mid",
+    "patch": "Dark Arts"
+  },
+  "genre": "techno",
+  "part": "beat",
+  "validated_on": "2026-12-04"
+}

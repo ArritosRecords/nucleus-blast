@@ -1,0 +1,16 @@
+{
+  "title": "DnB Beat",
+  "phrase": "drum and bass beat",
+  "summary": "5 drum tracks (kick, snare, ghosts, hats, shaker) in a summing stack, 8 bars, loop on, kit Chopped Up",
+  "tempo": 174,
+  "tracks": 5,
+  "validated_by_ear": true,
+  "source": "Grids A B A B A B A V at 174 BPM. Kit Chopped Up (no ride in this kit: track 5 is a shaker). The B and V grids, the ghost notes, the hats and the shaker are our own proposals. Validated by ear on 4 December 2026.",
+  "into": {
+    "midi": "drum-and-bass-beat.mid",
+    "patch": "Chopped Up"
+  },
+  "genre": "drum and bass",
+  "part": "beat",
+  "validated_on": "2026-12-04"
+}

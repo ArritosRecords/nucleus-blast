@@ -1,0 +1,16 @@
+{
+  "title": "Rock Beat",
+  "phrase": "rock beat",
+  "summary": "5 drum tracks (kick, snare, hats, crash, toms) in a summing stack, 8 bars, loop on, kit SoCal",
+  "tempo": 110,
+  "tracks": 5,
+  "validated_by_ear": true,
+  "source": "Grids A B A B A B A V at 110 BPM, straight (50%). Kick and open hi-hat positions come from published drum lessons (Aeroband, Drumhelper, Toontrack, Native Instruments), the fill on descending toms from Native Instruments and Loopmasters. The exact 16-step sequence is our own proposal. Kit SoCal, chosen because it ships with Logic's essential sounds. MIDI notes assume the General MIDI drum map. Validated by ear on 4 December 2026.",
+  "into": {
+    "midi": "rock-beat.mid",
+    "patch": "SoCal"
+  },
+  "genre": "rock",
+  "part": "beat",
+  "validated_on": "2026-12-04"
+}

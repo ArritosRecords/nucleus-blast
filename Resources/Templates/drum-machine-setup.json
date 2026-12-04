@@ -1,0 +1,11 @@
+{
+  "title": "Drum Machine Setup",
+  "phrase": "drum machine setup",
+  "aliases": ["drum machine", "808 setup", "step sequencer"],
+  "summary": "one pattern track with the Roland TR-808 kit, ready for the Step Sequencer",
+  "tracks": 1,
+  "steps": [
+    {"command": "new_tracks", "params": {"type": "pattern", "count": 1}},
+    {"command": "instrument", "params": {"name": "Roland TR-808", "track_name": "$created"}}
+  ]
+}

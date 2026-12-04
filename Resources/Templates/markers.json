@@ -1,0 +1,9 @@
+{
+  "title": "Song Markers",
+  "phrase": "markers",
+  "summary": "5 arrangement markers: Intro (bar 1), Verse (9), Chorus (25), Drop (41), Outro (57)",
+  "steps": [
+    {"command": "marker", "params": {"action": "create", "markers": [
+      {"bar": 1, "name": "Intro"}, {"bar": 9, "name": "Verse"}, {"bar": 25, "name": "Chorus"}, {"bar": 41, "name": "Drop"}, {"bar": 57, "name": "Outro"}]}}
+  ]
+}

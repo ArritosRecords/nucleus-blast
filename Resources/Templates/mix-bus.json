@@ -1,0 +1,10 @@
+{
+  "title": "Mix Bus",
+  "phrase": "mix bus",
+  "summary": "a glue Compressor and a Limiter on the Stereo Out",
+  "steps": [
+    {"command": "panel", "params": {"name": "Mixer", "on": true}},
+    {"command": "insert", "params": {"strip": "Stereo Out", "path": "Dynamics > Compressor"}},
+    {"command": "insert", "params": {"strip": "Stereo Out", "path": "Dynamics > Limiter"}}
+  ]
+}

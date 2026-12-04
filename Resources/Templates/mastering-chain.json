@@ -1,0 +1,83 @@
+{
+  "title": "Mastering Chain",
+  "phrase": "mastering chain",
+  "aliases": [
+    "master chain",
+    "mastering"
+  ],
+  "summary": "on the Stereo Out: a flat Linear Phase EQ, an Adaptive Limiter (gain 0 dB, ceiling -1 dB, true peak detection) and a Loudness Meter, left open to read the LUFS",
+  "validated_by_ear": false,
+  "steps": [
+    {
+      "command": "panel",
+      "params": {
+        "name": "Mixer",
+        "on": true
+      }
+    },
+    {
+      "command": "insert",
+      "params": {
+        "strip": "Stereo Out",
+        "path": "EQ > Linear Phase EQ"
+      }
+    },
+    {
+      "command": "close",
+      "params": {
+        "track": "$strip",
+        "slot": "$slot"
+      },
+      "optional": true
+    },
+    {
+      "command": "insert",
+      "params": {
+        "strip": "Stereo Out",
+        "path": "Dynamics > Adaptive Limiter"
+      }
+    },
+    {
+      "command": "set",
+      "params": {
+        "track": "$strip",
+        "slot": "$slot",
+        "param": "Gain",
+        "value": 0
+      }
+    },
+    {
+      "command": "set",
+      "params": {
+        "track": "$strip",
+        "slot": "$slot",
+        "param": "Out Ceiling",
+        "display": -1
+      }
+    },
+    {
+      "command": "set",
+      "params": {
+        "track": "$strip",
+        "slot": "$slot",
+        "param": "True Peak Detection",
+        "on": true
+      },
+      "optional": true
+    },
+    {
+      "command": "close",
+      "params": {
+        "track": "$strip",
+        "slot": "$slot"
+      }
+    },
+    {
+      "command": "insert",
+      "params": {
+        "strip": "Stereo Out",
+        "path": "Metering > Loudness Meter"
+      }
+    }
+  ]
+}

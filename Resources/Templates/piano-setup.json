@@ -1,0 +1,36 @@
+{
+  "title": "Piano Setup",
+  "phrase": "piano setup",
+  "aliases": [
+    "piano",
+    "record piano"
+  ],
+  "summary": "one software instrument track with the Steinway Grand Piano, armed and ready to play or record",
+  "tracks": 1,
+  "steps": [
+    {
+      "command": "new_tracks",
+      "params": {
+        "type": "midi",
+        "kind": "Software Instrument",
+        "count": 1
+      }
+    },
+    {
+      "command": "instrument",
+      "params": {
+        "name": "Steinway Grand Piano",
+        "track_name": "$created"
+      }
+    },
+    {
+      "command": "arm",
+      "params": {
+        "track_index": "$track",
+        "strip": "Steinway Grand Piano",
+        "on": true
+      },
+      "optional": true
+    }
+  ]
+}

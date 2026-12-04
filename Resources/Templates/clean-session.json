@@ -1,0 +1,10 @@
+{
+  "title": "Clean Session",
+  "phrase": "clean session",
+  "summary": "audit of the project, then forgotten solos and armed tracks are cleared (nothing is deleted or renamed)",
+  "steps": [
+    {"command": "project_cleanup", "params": {"action": "apply", "step": "clear_solo"}, "optional": true},
+    {"command": "project_cleanup", "params": {"action": "apply", "step": "clear_arm"}, "optional": true},
+    {"command": "project_audit", "params": {}}
+  ]
+}

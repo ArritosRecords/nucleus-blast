@@ -1,0 +1,29 @@
+{
+  "title": "Guitar Setup",
+  "phrase": "guitar setup",
+  "aliases": [
+    "guitar",
+    "record guitar"
+  ],
+  "summary": "one audio track for guitar or bass with Logic's default amp patch (noise gate, amp, EQ, compressor), armed and ready to record",
+  "tracks": 1,
+  "steps": [
+    {
+      "command": "new_tracks",
+      "params": {
+        "type": "audio",
+        "kind": "Guitar or Bass",
+        "count": 1
+      }
+    },
+    {
+      "command": "arm",
+      "params": {
+        "track_index": "$track",
+        "strip": "$created",
+        "on": true
+      },
+      "optional": true
+    }
+  ]
+}

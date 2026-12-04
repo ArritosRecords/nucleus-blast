@@ -1,0 +1,15 @@
+{
+  "title": "Afro House Beat",
+  "phrase": "afro house beat",
+  "summary": "5 drum tracks (kick, clap, shaker, djembe, toms) in a summing stack with a bus compressor, 8 bars, loop on",
+  "tempo": 123,
+  "tracks": 5,
+  "into": {
+    "midi": "afro-house-beat.mid",
+    "patch": "Lo-Fi Funk"
+  },
+  "genre": "afro house",
+  "part": "beat",
+  "validated_by_ear": true,
+  "validated_on": "2026-12-04"
+}
