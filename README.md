@@ -60,7 +60,9 @@ in their MCP configuration, with the absolute path that `install.sh` printed:
 ```json
 {
   "mcpServers": {
-    "logic": { "command": "/path/to/nucleus-blast/.build/release/nucleus-blast" }
+    "logic": {
+      "command": "/path/to/nucleus-blast/.build/release/nucleus-blast"
+    }
   }
 }
 ```
