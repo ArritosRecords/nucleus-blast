@@ -110,7 +110,7 @@ extension Nucleus {
         }
         if inTrackList() { return true }
         // Un champ de nom de tranche du Mixer peut tenir le clavier (mesuré le 11/11/2026) : c'est alors le Mixer qui l'a.
-        guard let contents = descendant(main, maxDepth: 10, where: { str($0, kAXDescriptionAttribute) == "Tracks contents" }) else { return false }
+        guard let contents = descendantOutsideSoundBrowser(main, maxDepth: 10, where: { str($0, kAXDescriptionAttribute) == "Tracks contents" }) else { return false }
         for _ in 0..<3 {
             _ = AXUIElementSetAttributeValue(contents, kAXFocusedAttribute as CFString, kCFBooleanTrue)
             try? await Task.sleep(for: .milliseconds(250))

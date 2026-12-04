@@ -410,6 +410,28 @@ final class TemplatePickTests: XCTestCase {
 
 /// Les droits d'un template d'étapes (12/11/2026, après la revue de sécurité : le contrôle se fait sur ce que la commande
 /// recevra vraiment, lu comme elle le lit).
+final class ArmByNameTests: XCTestCase {
+    /// Essai du 04/12/2026 dans un projet neuf (Mixer et inspecteur masqués) : une piste d'instrument au nom unique s'arme.
+    func testAUniqueNameNeedsNoRank() {
+        XCTAssertTrue(Nucleus.armHeaderIsUnique(headers: 1, strips: 1))
+        XCTAssertFalse(Nucleus.armHeaderIsUnique(headers: 2, strips: 2), "two tracks share the name: the rank decides")
+        XCTAssertFalse(Nucleus.armHeaderIsUnique(headers: 1, strips: 2))
+        XCTAssertFalse(Nucleus.armHeaderIsUnique(headers: 0, strips: 1), "the track is not in the track list")
+    }
+
+    /// Essai du 04/12/2026 : navigateur de sons affiché, chercher dans toute la fenêtre prenait deux minutes.
+    func testSearchesStayOutOfTheSoundBrowser() {
+        XCTAssertFalse(Nucleus.inspectorWorthSearching(boxValue: 0), "Inspector box off: no search at all")
+        XCTAssertTrue(Nucleus.inspectorWorthSearching(boxValue: 1))
+        XCTAssertTrue(Nucleus.inspectorWorthSearching(boxValue: nil), "box not readable: search anyway")
+        XCTAssertTrue(Nucleus.isSoundBrowserPanel(role: "AXGroup", description: "Browser"), "Logic 13")
+        XCTAssertTrue(Nucleus.isSoundBrowserPanel(role: "AXGroup", description: "Library"), "Logic 12")
+        XCTAssertFalse(Nucleus.isSoundBrowserPanel(role: "AXGroup", description: "Tracks"))
+        XCTAssertFalse(Nucleus.isSoundBrowserPanel(role: "AXGroup", description: "Inspector"))
+        XCTAssertFalse(Nucleus.isSoundBrowserPanel(role: "AXCheckBox", description: "Browser"), "the control bar button is not the panel")
+    }
+}
+
 final class MenusIndexTests: XCTestCase {
     func testBothSetsOfKeysAreRead() {
         let shipped = Nucleus.commandEntry(["path": "Bounce > Project or Section…", "place": "Logic Pro menu bar / Menu bar / File menu", "shortcut": "⌘B"])

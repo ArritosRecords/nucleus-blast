@@ -1179,11 +1179,7 @@ extension Nucleus {
         if before == wanted { return ok(o.merging(["after": before]) { $1 }) }
         let selection = await trackSelectCommand(app: app, main: main, params: ["index": .int(index)])
         guard selection.isError != true else { return selection }
-        func inspectorStrip() -> AXUIElement? {
-            descendant(main, maxDepth: 14, where: {
-                str($0, kAXRoleAttribute) == "AXLayoutItem" && str($0, kAXHelpAttribute).hasPrefix("Left inspector channel strip")
-            })
-        }
+        func inspectorStrip() -> AXUIElement? { inspectorLeftStrip(main) }
         // Inspecteur masqué (04/12/2026). Nom de piste unique : le chemin par le nom fait le même geste sans lui. Plusieurs
         // pistes de ce nom : l'inspecteur est affiché le temps de l'appel, puis masqué, et ce que Logic a caché pour lui faire
         // de la place (le Browser, à gauche lui aussi) est réaffiché.
@@ -1260,6 +1256,41 @@ extension Nucleus {
         o["after"] = after ?? NSNull()
         return after == wanted ? ok(o) : unverified(o.merging(["hint": "the \(headerBoxName) box of the track header did not read back the requested state"]) { $1 })
     }
+
+    /// Le navigateur de sons de la fenêtre principale : un groupe « Browser » (Logic 13) ou « Library » (Logic 12), enfant
+    /// direct de la fenêtre. Il compte des milliers d'éléments ; une recherche dans les pistes, l'inspecteur ou les éditeurs
+    /// n'a rien à y trouver. Mesuré le 04/12/2026 dans Logic 13 : navigateur affiché, un parcours complet de la fenêtre
+    /// prenait de 45 à 110 s (« piano setup » : l'étape arm durait deux minutes).
+    static func isSoundBrowserPanel(role: String, description: String) -> Bool {
+        role == "AXGroup" && ["Browser", "Library", "Loop Browser"].contains(description)
+    }
+
+    /// Comme `descendant`, sans entrer dans le navigateur de sons de la fenêtre principale.
+    static func descendantOutsideSoundBrowser(_ main: AXUIElement, maxDepth: Int, where match: (AXUIElement) -> Bool) -> AXUIElement? {
+        if match(main) { return main }
+        guard maxDepth > 0 else { return nil }
+        for child in children(main) where !isSoundBrowserPanel(role: str(child, kAXRoleAttribute), description: str(child, kAXDescriptionAttribute)) {
+            if let found = descendant(child, maxDepth: maxDepth - 1, where: match) { return found }
+        }
+        return nil
+    }
+
+    /// Faut-il chercher la tranche de l'inspecteur ? Non quand la case Inspector de la barre de contrôle se lit « masqué ».
+    /// Case illisible (barre de contrôle personnalisée) : on cherche quand même.
+    static func inspectorWorthSearching(boxValue: Int?) -> Bool { boxValue != 0 }
+
+    /// La tranche de gauche de l'inspecteur (celle de la piste sélectionnée), ou nil quand l'inspecteur est masqué.
+    static func inspectorLeftStrip(_ main: AXUIElement) -> AXUIElement? {
+        let box = controlBar(main, "Inspector", roles: ["AXCheckBox"])
+        guard inspectorWorthSearching(boxValue: box.flatMap { attr($0, kAXValueAttribute) as? Int }) else { return nil }
+        return descendantOutsideSoundBrowser(main, maxDepth: 14, where: {
+            str($0, kAXRoleAttribute) == "AXLayoutItem" && str($0, kAXHelpAttribute).hasPrefix("Left inspector channel strip")
+        })
+    }
+
+    /// Une tranche sans bouton d'enregistrement se retrouve dans la liste des pistes par son nom seul quand exactement un
+    /// en-tête et exactement une tranche le portent : aucun rang à compter, donc aucun besoin du volet Mixer.
+    static func armHeaderIsUnique(headers: Int, strips: Int) -> Bool { headers == 1 && strips == 1 }
 
     static func muteSoloCommand(app: AXUIElement, main: AXUIElement, which: String, params: [String: Value]) async -> CallTool.Result {
         if let index = intParamOrNil(params, "track_index") { return await trackSwitchByIndex(app: app, main: main, which: which, index: index, params: params) }
@@ -1378,15 +1409,25 @@ extension Nucleus {
         if which == "arm", let strip, target == nil {
             // Certaines tranches (instrument à sorties multiples) n'ont pas de bouton d'enregistrement. Reste la voie de Logic :
             // sélectionner la piste, puis sa commande « Toggle Track Record Enable », et relire la case de l'en-tête.
-            await closeIfOpened()
             let stripName = str(strip, kAXDescriptionAttribute)
+            // Compté dans le Mixer où la tranche a été trouvée (volet ou fenêtre séparée), avant de refermer celle-ci.
+            let sameInThisMixer = strips.filter { str($0, kAXDescriptionAttribute) == stripName }.count
+            await closeIfOpened()
             let sameStrips = mainStripsNow.filter { str($0, kAXDescriptionAttribute) == stripName }
             let sameHeaders = Logic.trackHeaders(main).filter { Logic.trackName(fromLabel: str($0, kAXDescriptionAttribute)) == stripName }
-            // Le rang se compte dans le volet principal (`found`) : `strip` peut venir de la fenêtre séparée du Mixer.
-            guard sameHeaders.count == sameStrips.count,
-                  rankMatchAllowed(sameCount: sameStrips.count, strips: mainStripsNow, headers: Logic.trackHeaders(main)),
-                  let rank = found.flatMap({ f in sameStrips.firstIndex(where: { CFEqual($0, f) }) }),
-                  let index = Logic.trackIndex(fromLabel: str(sameHeaders[rank], kAXDescriptionAttribute)) else {
+            // Un seul en-tête et une seule tranche portent ce nom : c'est cette piste, sans rang à compter. Cela vaut aussi quand
+            // le volet Mixer est masqué et que la tranche vient de la fenêtre séparée (04/12/2026 : dans un projet neuf, Mixer et
+            // inspecteur masqués, une piste d'instrument ne s'armait pas : « its track header could not be matched »).
+            let uniqueIndex: Int? = armHeaderIsUnique(headers: sameHeaders.count, strips: sameInThisMixer)
+                ? Logic.trackIndex(fromLabel: str(sameHeaders[0], kAXDescriptionAttribute)) : nil
+            // Sinon le rang se compte dans le volet principal (`found`) : `strip` peut venir de la fenêtre séparée du Mixer.
+            var rankedIndex: Int? = nil
+            if uniqueIndex == nil, sameHeaders.count == sameStrips.count,
+               rankMatchAllowed(sameCount: sameStrips.count, strips: mainStripsNow, headers: Logic.trackHeaders(main)),
+               let rank = found.flatMap({ f in sameStrips.firstIndex(where: { CFEqual($0, f) }) }) {
+                rankedIndex = Logic.trackIndex(fromLabel: str(sameHeaders[rank], kAXDescriptionAttribute))
+            }
+            guard let index = uniqueIndex ?? rankedIndex else {
                 return fail("button_not_found", "strip '\(stripName)' has no record-enable button and its track header could not be matched: arm it in Logic")
             }
             func box() -> AXUIElement? {

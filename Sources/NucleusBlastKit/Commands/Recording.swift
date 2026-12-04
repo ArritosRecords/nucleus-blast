@@ -75,7 +75,7 @@ extension Nucleus {
 
     /// La zone d'Autopunch dans la règle : vrai si Logic la montre, faux si la règle est lue sans elle, nil sans règle.
     static func autopunchState(_ main: AXUIElement) -> Bool? {
-        guard let ruler = descendant(main, maxDepth: 10, where: { str($0, kAXDescriptionAttribute) == "Tracks time ruler" }) else { return nil }
+        guard let ruler = descendantOutsideSoundBrowser(main, maxDepth: 10, where: { str($0, kAXDescriptionAttribute) == "Tracks time ruler" }) else { return nil }
         return children(ruler).contains { (str($0, kAXDescriptionAttribute) + " " + str($0, kAXHelpAttribute)).lowercased().contains("punch") }
     }
 

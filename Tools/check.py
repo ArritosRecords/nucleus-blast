@@ -49,6 +49,7 @@ tools = rpc("tools/list").get("result", {}).get("tools", [])
 print(f"server: {info.get('name')} {info.get('version')} · tools: {[t['name'] for t in tools]} · description: {sum(len(t.get('description') or '') for t in tools)} characters")
 
 # (commande, paramètres, clés attendues dans la réponse, erreur acceptée à la place d'un succès)
+# Plusieurs erreurs acceptées se séparent par « | » : la réponse dépend alors de ce que Logic affiche (volet masqué…).
 CHECKS = [
     ("health", {}, ["ready", "logic_version", "accessibility_permission"], None),
     ("project", {}, ["name", "tempo", "tracks_visible"], None),
@@ -64,7 +65,7 @@ CHECKS = [
     ("menu_list", {"path": "File > Export"}, ["entries"], None),
     ("dialog", {}, ["open"], None),
     ("panel", {"name": "Mixer"}, ["shown"], None),
-    ("region_get", {}, ["params"], "no_region_selected"),
+    ("region_get", {}, ["params"], "no_region_selected|inspector_not_found"),  # Logic 13 gives the second one: Inspector hidden, or no region selected
     ("sends", {"track": 0}, ["sends"], "mixer_not_visible"),
     ("output", {"track": 0}, ["output"], "mixer_not_visible"),
     ("fader", {"track": 0}, ["db"], "mixer_not_visible"),
@@ -105,7 +106,7 @@ for command, params, keys, accepted in CHECKS:
     o, is_error = call(command, params)
     dt = time.time() - t0
     if is_error or o.get("success") is False:
-        ok = accepted is not None and o.get("error") == accepted
+        ok = accepted is not None and o.get("error") in accepted.split("|")
         note = f"error {o.get('error')}" + ("" if ok else f": {str(o.get('hint') or o.get('raw'))[:110]}")
     else:
         missing = [k for k in keys if not any(alt in o for alt in k.split("|"))]

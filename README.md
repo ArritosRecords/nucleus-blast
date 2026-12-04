@@ -8,7 +8,7 @@ You say what you want, Logic does it, and the server reads back what Logic actua
 and it does not compose: the producer decides, the tool executes and checks.
 
 > Status: early release. Tested on one Mac, with Logic Pro 13.0 and Logic Pro 12.3.1 (Creator Studio edition),
-> macOS 26, and Logic's interface in English (48 / 48 read-only checks on both versions, 15 Nov 2026).
+> macOS 26, and Logic's interface in English (48 / 48 read-only checks on both versions, 4 Dec 2026).
 
 ## What it does
 

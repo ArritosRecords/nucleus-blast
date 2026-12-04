@@ -376,9 +376,7 @@ extension Nucleus {
         let strips = fastMixerStrips()
         let stripOf = stripIndexByTrack(headers: headers, strips: strips)
         // La tranche de gauche de l'inspecteur est celle de la piste sélectionnée : son instrument y est toujours visible.
-        let inspector = descendant(main, maxDepth: 14, where: {
-            str($0, kAXRoleAttribute) == "AXLayoutItem" && str($0, kAXHelpAttribute).hasPrefix("Left inspector channel strip")
-        })
+        let inspector = inspectorLeftStrip(main)
         let selectedHeaders = headers.filter { (attr($0, kAXSelectedAttribute) as? Bool) ?? false }
         var facts: [TrackFacts] = []
         for header in headers {
