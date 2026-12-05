@@ -1,0 +1,1077 @@
+{
+ "help": {
+  "": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"count\":87,\"domains\":[{\"commands\":[{\"changes_project\":false,\"command\":\"help\",\"needs_confirmed\":false,\"summary\":\"List the commands, or explain one.\"},{\"changes_project\":true,\"command\":\"batch\",\"needs_confirmed\":true,\"summary\":\"Run several commands in a row, stopping at the first one that does not succeed.\"},{\"changes_project\":false,\"command\":\"trace\",\"needs_confirmed\":false,\"summary\":\"Show what the server did lately: each call, its parameters, result and duration.\"},{\"changes_project\":true,\"command\":\"support\",\"needs_confirmed\":true,\"summary\":\"Gather what to attach to a request for help: health, recent calls, recent failures.\"},{\"changes_project\":false,\"command\":\"health\",\"needs_confirmed\":false,\"summary\":\"Check permissions, Logic's edition, version and language, and the project window.\"},{\"changes_project\":true,\"command\":\"project\",\"needs_confirmed\":true,\"summary\":\"Read the project, or create, open, save, close a project, or switch between open projects.\"},{\"changes_project\":true,\"command\":\"app\",\"needs_confirmed\":true,\"summary\":\"Tell whether Logic Pro is running, launch it, or quit it.\"},{\"changes_project\":false,\"command\":\"project_audit\",\"needs_confirmed\":false,\"summary\":\"Go round the project before a bounce or an export: what would go wrong, and what to tidy.\"},{\"changes_project\":true,\"command\":\"project_cleanup\",\"needs_confirmed\":true,\"summary\":\"List the tidy-up steps of the project, or apply one.\"},{\"changes_project\":false,\"command\":\"tracks\",\"needs_confirmed\":false,\"summary\":\"List the tracks: index, name, selected, mute, solo, regions with their bars.\"},{\"changes_project\":false,\"command\":\"track_select\",\"needs_confirmed\":false,\"summary\":\"Select one track, or several, without bringing Logic to the front.\"},{\"changes_project\":false,\"command\":\"track_stack\",\"needs_confirmed\":false,\"summary\":\"Read, open or close one Track Stack by its arrow.\"},{\"changes_project\":true,\"command\":\"template\",\"needs_confirmed\":true,\"summary\":\"Open a ready-made production setup (tracks, sounds, regions, bus) as a new project, in about two seconds.\"}],\"domain\":\"start\",\"title\":\"Start here\"},{\"commands\":[{\"changes_project\":false,\"command\":\"transport\",\"needs_confirmed\":false,\"summary\":\"Read the transport, play, stop, pause, or step the playhead, without bringing Logic to the front.\"},{\"changes_project\":true,\"command\":\"record\",\"needs_confirmed\":true,\"summary\":\"Start or stop recording, and tell what was recorded.\"},{\"changes_project\":false,\"command\":\"control_bar\",\"needs_confirmed\":false,\"summary\":\"List or set the control-bar switches: metronome, count-in, replace, autopunch, solo…\"},{\"changes_project\":false,\"command\":\"goto\",\"needs_confirmed\":false,\"summary\":\"Move the playhead to a bar (and beat), or by a number of bars.\"},{\"changes_project\":true,\"command\":\"cycle\",\"needs_confirmed\":true,\"summary\":\"Read or set the cycle (loop) range.\"},{\"changes_project\":true,\"command\":\"tempo\",\"needs_confirmed\":true,\"summary\":\"Read or set the project tempo.\"},{\"changes_project\":true,\"command\":\"tempo_event\",\"needs_confirmed\":true,\"summary\":\"List, create, change, move or delete tempo changes along the song.\"},{\"changes_project\":true,\"command\":\"marker\",\"needs_confirmed\":true,\"summary\":\"List, create, rename, move, delete markers, or jump to one.\"},{\"changes_project\":false,\"command\":\"zoom\",\"needs_confirmed\":false,\"summary\":\"Read or set the zoom of the Tracks area, or fit everything in view.\"},{\"changes_project\":false,\"command\":\"panel\",\"needs_confirmed\":false,\"summary\":\"Read, show or hide a panel of the main window.\"}],\"domain\":\"transport\",\"title\":\"Transport, time and view\"},{\"commands\":[{\"changes_project\":true,\"command\":\"new_tracks\",\"needs_confirmed\":true,\"summary\":\"Create tracks (audio, software instrument, Drummer and other Session Players, pattern).\"},{\"changes_project\":true,\"command\":\"track_delete\",\"needs_confirmed\":true,\"summary\":\"Delete one track (and, if you say so, its regions).\"},{\"changes_project\":true,\"command\":\"track_rename\",\"needs_confirmed\":true,\"summary\":\"Rename a track.\"},{\"changes_project\":true,\"command\":\"track_duplicate\",\"needs_confirmed\":true,\"summary\":\"Duplicate a track, with or without its regions.\"},{\"changes_project\":true,\"command\":\"edit\",\"needs_confirmed\":true,\"summary\":\"Edit regions: cut, copy, paste, delete, split, join, duplicate, move to playhead, bounce in place, normalize.\"},{\"changes_project\":true,\"command\":\"track_sort\",\"needs_confirmed\":true,\"summary\":\"Sort the tracks (by name, creation date, channel, used or unused…).\"},{\"changes_project\":false,\"command\":\"select\",\"needs_confirmed\":false,\"summary\":\"List the regions and the selection, or select regions.\"},{\"changes_project\":false,\"command\":\"region_get\",\"needs_confirmed\":false,\"summary\":\"Read the Region inspector of the selected (or named) region.\"},{\"changes_project\":true,\"command\":\"region_set\",\"needs_confirmed\":true,\"summary\":\"Write one Region inspector parameter (transpose, quantize, loop, gain…).\"},{\"changes_project\":true,\"command\":\"region_move\",\"needs_confirmed\":true,\"summary\":\"Drag a region along the timeline (real, verified mouse gesture).\"},{\"changes_project\":true,\"command\":\"region_resize\",\"needs_confirmed\":true,\"summary\":\"Drag a region border (real, verified mouse gesture).\"},{\"changes_project\":true,\"command\":\"region_menu\",\"needs_confirmed\":true,\"summary\":\"Mute or unmute a region, or open Stem Splitter, from its right-click menu.\"},{\"changes_project\":true,\"command\":\"stem_split\",\"needs_confirmed\":true,\"summary\":\"Split an audio region into stems (vocals, drums, bass, other…).\"},{\"changes_project\":true,\"command\":\"automation_points\",\"needs_confirmed\":true,\"summary\":\"Create automation points at the borders of regions.\"},{\"changes_project\":true,\"command\":\"session_player\",\"needs_confirmed\":true,\"summary\":\"Read or set a Session Player (Drummer, Bass, Keyboard): complexity, intensity, swing, kit pieces.\"},{\"changes_project\":true,\"command\":\"library\",\"needs_confirmed\":true,\"summary\":\"Browse Logic's Library: categories, folders, patches; load a patch by its path.\"},{\"changes_project\":true,\"command\":\"instrument\",\"needs_confirmed\":true,\"summary\":\"Load a Library patch by name on the selected track.\"},{\"changes_project\":true,\"command\":\"patch_save\",\"needs_confirmed\":true,\"summary\":\"Save the sound of one track (instrument, effects, settings) as a Library patch.\"}],\"domain\":\"tracks\",\"title\":\"Tracks and regions\"},{\"commands\":[{\"changes_project\":false,\"command\":\"mixer\",\"needs_confirmed\":false,\"summary\":\"Read the whole mixer at once: level, pan, mute, solo, plug-ins and output of every strip.\"},{\"changes_project\":true,\"command\":\"fader\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip level, in dB.\"},{\"changes_project\":true,\"command\":\"pan\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip pan.\"},{\"changes_project\":true,\"command\":\"mute\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip's mute.\"},{\"changes_project\":true,\"command\":\"solo\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip's solo.\"},{\"changes_project\":true,\"command\":\"arm\",\"needs_confirmed\":true,\"summary\":\"Read or set a track's record-enable button.\"},{\"changes_project\":true,\"command\":\"input_monitoring\",\"needs_confirmed\":true,\"summary\":\"Read or set a track's input monitoring button.\"},{\"changes_project\":true,\"command\":\"automation_mode\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's automation mode (Read, Touch, Latch, Write).\"},{\"changes_project\":false,\"command\":\"sends\",\"needs_confirmed\":false,\"summary\":\"List a strip's sends: destination, mode, level in dB.\"},{\"changes_project\":true,\"command\":\"send\",\"needs_confirmed\":true,\"summary\":\"Route a send to a bus (or remove it).\"},{\"changes_project\":true,\"command\":\"send_level\",\"needs_confirmed\":true,\"summary\":\"Set a send level, in dB.\"},{\"changes_project\":true,\"command\":\"output\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's output.\"},{\"changes_project\":true,\"command\":\"input\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's input (buses only).\"},{\"changes_project\":false,\"command\":\"strip_menu\",\"needs_confirmed\":false,\"summary\":\"Browse a strip's Setting menu (channel strip settings).\"},{\"changes_project\":true,\"command\":\"strip_setting\",\"needs_confirmed\":true,\"summary\":\"Load a channel strip setting (replaces the strip's plug-ins).\"}],\"domain\":\"mixer\",\"title\":\"Mixer and routing\"},{\"commands\":[{\"changes_project\":true,\"command\":\"insert\",\"needs_confirmed\":true,\"summary\":\"Add, replace or remove a plug-in on a strip (Apple or third-party).\"},{\"changes_project\":false,\"command\":\"plugin_list\",\"needs_confirmed\":false,\"summary\":\"List the plug-ins this Mac offers, read live from Logic's plug-in menu (Apple and third-party).\"},{\"changes_project\":true,\"command\":\"eq_band\",\"needs_confirmed\":true,\"summary\":\"Read or set one band of a Channel EQ in Hz, dB and Q.\"},{\"changes_project\":false,\"command\":\"open\",\"needs_confirmed\":false,\"summary\":\"Open a plug-in window.\"},{\"changes_project\":false,\"command\":\"close\",\"needs_confirmed\":false,\"summary\":\"Close a plug-in window.\"},{\"changes_project\":false,\"command\":\"view\",\"needs_confirmed\":false,\"summary\":\"Switch a plug-in window between its editor and the generic Controls view.\"},{\"changes_project\":false,\"command\":\"params\",\"needs_confirmed\":false,\"summary\":\"List every parameter of a plug-in, with its value and range.\"},{\"changes_project\":true,\"command\":\"set\",\"needs_confirmed\":true,\"summary\":\"Write one plug-in parameter and read it back.\"},{\"changes_project\":false,\"command\":\"options\",\"needs_confirmed\":false,\"summary\":\"List the choices of a pop-up or radio parameter.\"},{\"changes_project\":false,\"command\":\"preset_menu\",\"needs_confirmed\":false,\"summary\":\"Browse a plug-in's preset menu.\"},{\"changes_project\":true,\"command\":\"preset\",\"needs_confirmed\":true,\"summary\":\"Load a plug-in preset.\"},{\"changes_project\":true,\"command\":\"preset_save\",\"needs_confirmed\":true,\"summary\":\"Save a plug-in's current settings as a preset.\"},{\"changes_project\":true,\"command\":\"sidechain\",\"needs_confirmed\":true,\"summary\":\"Read or set a plug-in's side chain source.\"}],\"domain\":\"plugins\",\"title\":\"Plug-ins\"},{\"commands\":[{\"changes_project\":true,\"command\":\"midi\",\"needs_confirmed\":true,\"summary\":\"Play live MIDI into Logic through a virtual port: notes, chords, controllers, program change, pitch bend, sequences, MMC.\"},{\"changes_project\":true,\"command\":\"import_audio\",\"needs_confirmed\":true,\"summary\":\"Add an audio file to the arrangement, at the playhead on the selected track.\"},{\"changes_project\":true,\"command\":\"import_midi\",\"needs_confirmed\":true,\"summary\":\"Import an existing MIDI file as new tracks and regions.\"},{\"changes_project\":true,\"command\":\"export_midi\",\"needs_confirmed\":true,\"summary\":\"Write ONE MIDI region of the project to a .mid file.\"},{\"changes_project\":true,\"command\":\"sequence\",\"needs_confirmed\":true,\"summary\":\"Write notes as a MIDI region on a new track.\"},{\"changes_project\":true,\"command\":\"bounce\",\"needs_confirmed\":true,\"summary\":\"Bounce the project or a section to a file (WAV, AIFF, MP3, M4A).\"},{\"changes_project\":false,\"command\":\"audio_analyze\",\"needs_confirmed\":false,\"summary\":\"Measure an audio file: duration, peak, RMS, loudness (LUFS), silence, spectrum, EQ suggestions.\"},{\"changes_project\":true,\"command\":\"export_tracks\",\"needs_confirmed\":true,\"summary\":\"Export every track as its own audio file.\"}],\"domain\":\"files\",\"title\":\"Import, bounce, export\"},{\"commands\":[{\"changes_project\":false,\"command\":\"find\",\"needs_confirmed\":false,\"summary\":\"Search Logic's 10,636 commands: where each one is and its shortcut.\"},{\"changes_project\":false,\"command\":\"menu_list\",\"needs_confirmed\":false,\"summary\":\"List the menu bar, or one menu or submenu.\"},{\"changes_project\":true,\"command\":\"menu\",\"needs_confirmed\":true,\"summary\":\"Press any menu-bar item by its path.\"},{\"changes_project\":true,\"command\":\"local_menu\",\"needs_confirmed\":true,\"summary\":\"List or press the local menu bar of an area or editor (Edit, Functions, View…).\"},{\"changes_project\":true,\"command\":\"context_menu\",\"needs_confirmed\":true,\"summary\":\"List or press a right-click menu (region, track, lane, strip, control-bar button).\"},{\"changes_project\":true,\"command\":\"dialog\",\"needs_confirmed\":true,\"summary\":\"Read, fill or answer the Logic dialog, sheet or alert that is open.\"},{\"changes_project\":true,\"command\":\"key_command\",\"needs_confirmed\":true,\"summary\":\"Send the shortcut of a Logic key command (last resort).\"},{\"changes_project\":true,\"command\":\"undo\",\"needs_confirmed\":true,\"summary\":\"Tell what Undo would undo, or undo.\"},{\"changes_project\":true,\"command\":\"redo\",\"needs_confirmed\":true,\"summary\":\"Tell what Redo would redo, or redo.\"},{\"changes_project\":true,\"command\":\"mouse\",\"needs_confirmed\":true,\"summary\":\"A real mouse gesture on a named element, checked before it acts.\"}],\"domain\":\"menus\",\"title\":\"Any menu, dialog, key command, gesture\"}],\"rules\":[\"call logic {command: 'name', params: {…}}; help {command: 'name'} gives the parameters\",\"verified: true means Logic showed the expected state after the action\",\"commands marked needs_confirmed take confirmed: true (a real JSON true) for anything that changes the project; their plain reads stay free\",\"what stays free: reading, transport, playhead, panels, control-bar switches, selection, plug-in windows\",\"a Logic dialog is never answered automatically: read it with dialog {}, then press a named button\",\"indexes are 0-based: track 0 is the first track, slot 0 the top insert slot\",\"start with health {}, then project {} and tracks {}\",\"help {topic: 'recipes'} gives the usual order of calls for common jobs\"],\"success\":true,\"tool\":\"logic\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:app": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"app\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Tell whether Logic Pro is running, launch it, or quit it.\",\"tool\":\"logic\",\"usage\":\"app {} reads: running, version, open projects. app {action: 'launch'} starts Logic Pro without taking the keyboard and waits until it answers. app {action: 'quit', confirmed: true} asks Logic to quit; if a project has unsaved changes, Logic's question is returned and never answered.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:arm": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"arm\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a track's record-enable button.\",\"tool\":\"logic\",\"usage\":\"arm {track_index: position in the track list} reaches a track by its place in the track list (selected, pressed on its inspector strip, read back in its header), even when several tracks share a name or the Mixer is hidden; a hidden inspector is shown for the call and hidden again. arm {strip | track} reads (from the track header). Add on: true | false (or toggle: true) and confirmed: true to set it; read back. An audio track without an input cannot be armed: Logic's message is returned. arm {strip | track, only: true, confirmed: true} arms that track, then disarms every other one (read back in the track headers; if Logic refuses to arm it, the others are left as they were).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:audio_analyze": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"audio_analyze\",\"domain\":\"files\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Measure an audio file: duration, peak, RMS, loudness (LUFS), silence, spectrum, EQ suggestions.\",\"tool\":\"logic\",\"usage\":\"audio_analyze {path} is read-only and needs no Logic: format, sample rate, channels, duration, peak and RMS per channel, crest, integrated loudness (LUFS, ITU-R BS.1770), clipped samples, silence at both ends, silence ratio. spectrum: true adds the energy per band (sub … air), the spectral centroid, resonances and the strongest frequencies, plus a coarse character guess. eq: true adds cuts to try (frequency, gain, Q, confidence) to apply with eq_band. Checks, each reported as passed or not (a failed check makes the call fail): min_duration_s, expected_duration_s (± max_duration_drift_s, default 0.5), min_file_size_bytes, max_peak_db, max_silence_ratio (blocks under near_silence_db, default -60), expected_sample_rate, expected_channels, min_lufs, max_lufs, no_clipping: true. within: '\\/folder' refuses a file outside it; max_seconds (default 900) bounds what is read. Use it after bounce or export_tracks to check what was written.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:automation_mode": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"automation_mode\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a strip's automation mode (Read, Touch, Latch, Write).\",\"tool\":\"logic\",\"usage\":\"automation_mode {strip | track} reads. Add mode: 'Read' | 'Touch' | 'Latch' | 'Write' and confirmed: true to set it. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:automation_points": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"automation_points\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Create automation points at the borders of regions.\",\"tool\":\"logic\",\"usage\":\"automation_points {regions: ['name', …], points?: 1 | 2, confirmed: true}. Selects the regions and creates the points. Sent, not read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:batch": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"batch\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Run several commands in a row, stopping at the first one that does not succeed.\",\"tool\":\"logic\",\"usage\":\"batch {steps: [{command: 'name', params: {…}}, …], dry_run?: false, continue_on_error?: false}. 30 steps at most. Every step is checked before the first one runs (known command, confirmed: true where its command needs it, given in that step's params). dry_run: true only returns the plan. A step that fails, or changes the project without reading its result back, stops the batch; the steps after it are not run and nothing is undone automatically.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:bounce": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"bounce\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Bounce the project or a section to a file (WAV, AIFF, MP3, M4A).\",\"tool\":\"logic\",\"usage\":\"Defaults: normalize 'On' and add_to_project true (the file is added to the project's audio files); give normalize: 'Off' | 'Overload Protection Only' or add_to_project: false to do otherwise. With add_to_project: true the save panel is driven to the destination folder and Logic writes the file there directly (no move afterwards), so the project's reference stays good. bounce {path: absolute file, format?: 'wave' | 'aiff' | 'mp3' | 'm4a', bit_depth?, sample_rate?, start_bar?, end_bar?, mode?: 'Offline' | 'Realtime', normalize?, tail?, add_to_project?: true, timeout_s?, confirmed: true}. Never overwrites. Default range = the cycle. Offline is silent; Realtime plays out loud. Waits for the file and reports its size and the settings Logic showed.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:close": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"close\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Close a plug-in window.\",\"tool\":\"logic\",\"usage\":\"close {track, slot | window}.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:context_menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"context_menu\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"List or press a right-click menu (region, track, lane, strip, control-bar button).\",\"tool\":\"logic\",\"usage\":\"context_menu {target: 'region' | 'track' | 'lane' | 'strip' | 'control', name, index?, path?, confirmed?}. name: exact region name, track name or number, strip name, or a control-bar button ('Play', 'Record', 'Cycle', 'Metronome Click', 'Control Bar'). Without path it lists; with path it presses ('Convert > Convert to MIDI Region').\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:control_bar": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"control_bar\",\"domain\":\"transport\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List or set the control-bar switches: metronome, count-in, replace, autopunch, solo…\",\"tool\":\"logic\",\"usage\":\"control_bar {} lists every control shown in the control bar with its state. control_bar {name: 'Metronome Click' | 'Count In' | 'Replace' | 'Autopunch' | 'Solo' | …} reads one. Add on: true | false (or toggle: true) to set it, without bringing Logic to the front; read back. Play, Record and Cycle have their own commands.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:cycle": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"cycle\",\"domain\":\"transport\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set the cycle (loop) range.\",\"tool\":\"logic\",\"usage\":\"cycle {} reads on\\/off and its bars. cycle {on: true | false} | {selection: true} (locators from the selected regions) | {start: 5, end: 13} (drags the cycle edges in the ruler), each with confirmed: true.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:dialog": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"dialog\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read, fill or answer the Logic dialog, sheet or alert that is open.\",\"tool\":\"logic\",\"usage\":\"dialog {} reads it: texts, fields with labels and values, buttons. dialog {action: 'set', field, value | on | option} writes a field, checkbox, pop-up or slider (read back). dialog {action: 'press', button: 'exact title', confirmed: true} presses a NAMED button. dialog {action: 'close', confirmed: true} closes a settings window that has no OK or Cancel (Project Settings…); a question is never closed this way. A dialog is never answered by default: read it, decide, then press.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:edit": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"edit\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Edit regions: cut, copy, paste, delete, split, join, duplicate, move to playhead, bounce in place, normalize.\",\"tool\":\"logic\",\"usage\":\"edit {} lists the actions and the selected regions. edit {action: 'cut' | 'copy' | 'paste' | 'paste_at_original_position' | 'delete' | 'select_all' | 'split' | 'split_at_locators' | 'join' | 'join_per_track' | 'duplicate' | 'move_to_playhead' | 'bounce_in_place' | 'normalize' | 'step_input', regions?: ['exact name', …], confirmed: true}. Works on the selected regions (regions selects them first) and at the playhead (goto first for split, paste, move). Logic comes to the front for a moment. Read back: regions that appeared or disappeared, the selection, the clipboard. bounce_in_place and normalize open Logic's dialog, which is returned for you to fill with dialog. Splitting a MIDI region whose notes cross the split point makes Logic ask what to do with them: give crossing_notes: 'keep' | 'shorten' | 'split' to answer in advance, otherwise the question is returned. copy, select_all and step_input need no confirmed.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:eq_band": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"eq_band\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set one band of a Channel EQ in Hz, dB and Q.\",\"tool\":\"logic\",\"usage\":\"eq_band {track, slot | window, band: 'low_cut' | 'low_shelf' | 'peak1' | 'peak2' | 'peak3' | 'peak4' | 'high_shelf' | 'high_cut' (or 1…8)} reads the band. Add on?: true | false, frequency?: Hz, gain?: dB, q?, slope?: '24 dB\\/Oct' (cuts only) and confirmed: true to set them; each value is read back as Logic displays it.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:export_midi": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"export_midi\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Write ONE MIDI region of the project to a .mid file.\",\"tool\":\"logic\",\"usage\":\"export_midi {region: 'Pad', index?: 0, path: '\\/Users\\/me\\/Desktop\\/pad.mid', confirmed: true}. The region is selected alone (exact name; index when several regions share it, 0 = highest on screen), exported with File > Export > Selection as MIDI File…, then the file is read back (it is a MIDI file, with notes) and moved to path. Nothing is ever overwritten. The answer gives notes, pitches and the path. The region selection is left on that region.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:export_tracks": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"export_tracks\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Export every track as its own audio file.\",\"tool\":\"logic\",\"usage\":\"export_tracks {folder: absolute destination folder, file_type?: 'WAVE' | 'AIFF', bit_depth?, range?, normalize?, bypass_effects?, automation?, tail?, timeout_s?, confirmed: true}. One file per track that has content, named after the track. Never overwrites. Two tracks with the same name give one file: rename them first. export_tracks {folder, dry_run: true} changes nothing and needs no confirmation: it lists the tracks with the file each would give, the files of the same name already in the folder, and what would spoil the export (solo, mute, empty tracks, shared names, an open dialog).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:fader": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"fader\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a channel strip level, in dB.\",\"tool\":\"logic\",\"usage\":\"fader {strip: 'exact strip name' | track: mixer index} reads. Add db: -6 | '-inf' and confirmed: true to set it. Read back in dB.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:find": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"find\",\"domain\":\"menus\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Search Logic's 10,636 commands: where each one is and its shortcut.\",\"tool\":\"logic\",\"usage\":\"find {query: 'bounce in place', kind?: 'menu' | 'key_command', limit?}. Read-only. Tells which of menu, local_menu, context_menu or key_command reaches the command.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:goto": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"goto\",\"domain\":\"transport\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Move the playhead to a bar (and beat), or by a number of bars.\",\"tool\":\"logic\",\"usage\":\"goto {bar: 9, beat?: 1} or goto {bars: -4} (relative to the playhead). Steps the position display, no keystroke, read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:health": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"health\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Check permissions, Logic's edition, version and language, and the project window.\",\"tool\":\"logic\",\"usage\":\"health {} is read-only. `ready: true` means every command can work; otherwise `problems` says what to fix (Accessibility permission, Logic not running, interface not in English, a Logic alert open).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:help": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"help\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the commands, or explain one.\",\"tool\":\"logic\",\"usage\":\"help {} lists every command by domain with one line each. help {command: 'bounce'} gives its parameters. help {domain: 'mixer'} details a whole domain (start | transport | tracks | mixer | plugins | files | menus). help {topic: 'recipes'} lists the usual sequences of calls (first look, audit and tidy, bounce, export, record a take…); help {topic: 'recipes', recipe: 'bounce_ready'} gives the steps of one.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:import_audio": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"import_audio\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Add an audio file to the arrangement, at the playhead on the selected track.\",\"tool\":\"logic\",\"usage\":\"import_audio {path: absolute file (wav, aif, caf, mp3, m4a, flac), tempo?: 'import' | 'keep', confirmed: true}. No keystroke: the menu and the file panel are driven by Accessibility. The file must be reachable from the panel's sidebar (home, Desktop, Downloads, Documents, Music, Applications, a volume). Position the playhead (goto) and select the track (track_select) first. tempo answers ONLY the 'contains tempo information' dialog ('import' for a new song, 'keep' for a song already set up); any other dialog is returned, never answered. The new region is read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:import_midi": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"import_midi\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Import an existing MIDI file as new tracks and regions.\",\"tool\":\"logic\",\"usage\":\"import_midi {path: absolute .mid file, bar?: 1, confirmed: true}. The file is copied to a transit folder that Logic's panel can reach, imported from there at the given bar, and the copy is removed. Logic's tempo question is declined (the project keeps its tempo). The new region is read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:input": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"input\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a strip's input (buses only).\",\"tool\":\"logic\",\"usage\":\"input {track | name} reads ('No Input', 'Bus 3'). Add path: 'Bus 3' | 'No Input' and confirmed: true to set it. Hardware inputs are not supported. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:input_monitoring": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"input_monitoring\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a track's input monitoring button.\",\"tool\":\"logic\",\"usage\":\"input_monitoring {track_index: position in the track list} reaches a track by its place in the track list (selected, pressed on its inspector strip, read back in its header), even when several tracks share a name or the Mixer is hidden; a hidden inspector is shown for the call and hidden again. input_monitoring {strip | track} reads. Add on: true | false (or toggle: true) and confirmed: true to set it; read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:insert": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"insert\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Add, replace or remove a plug-in on a strip (Apple or third-party).\",\"tool\":\"logic\",\"usage\":\"insert {strip: 'exact strip name' | track: mixer index, path: 'Dynamics > Compressor' | 'Audio Units > Valhalla DSP, LLC > ValhallaDelay', configuration?: 'Stereo', slot?: Int, replace?: 'plug-in in place', confirmed: true}. Without slot it goes in the first empty slot below the strip's last plug-in (slot 0 = top). With replace it REPLACES that plug-in; path: 'No Plug-in' with replace REMOVES it. Works with Logic in the background. Read back on the strip.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:instrument": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"instrument\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Load a Library patch by name on the selected track.\",\"tool\":\"logic\",\"usage\":\"instrument {name: 'Warm Synth Pad', index?: track list position | number? | track_name?, confirmed: true}. REPLACES the track's instrument and patch. With index the track is selected and loaded in one call (nothing is loaded if the selection fails); without it, exactly one track must be selected. Uses the Library search field, no typing (Logic 13: the Browser's 'Name Contains' filter, removed afterwards; filters already set are removed and named in browser_filters_removed); read back on the track's name (Logic names the track after the patch) or the Library header. A drum kit (Drum Machine Designer) adds sub-tracks: track indexes after it shift, read tracks {} again. A Logic question after loading (missing sound pack) is returned, never answered.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:key_command": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"key_command\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Send the shortcut of a Logic key command (last resort).\",\"tool\":\"logic\",\"usage\":\"key_command {name: 'exact key command name', group?, confirmed: true}. For commands that have no menu item. The key goes to the Logic process only, with Logic in front, and only for view, navigation, selection and transport commands. Without confirmed it only shows the key it would send.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:library": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"library\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Browse Logic's Library: categories, folders, patches; load a patch by its path.\",\"tool\":\"logic\",\"usage\":\"library {} reads what the Library shows: filter, columns with their items (folder | patch), and the open path. library {path: 'Synthesizer\\/Pad'} opens that folder and lists its contents; on a patch it tells that it exists without selecting it (selecting a patch loads it). library {path: 'Synthesizer\\/Pad\\/Warm Pad', load: true, confirmed: true} loads the patch on the selected track (select exactly one with track_select): it REPLACES the track's instrument and plug-ins. library {scan: 'panel'} walks every folder of the Library and returns the tree with every patch path (max_folders?: 400, limit?: 1500 paths, save?: true writes it to a file); library {scan: 'disk', find?: 'organ', folder?: 'Instrument\\/Synthesizer', limit?: 200} lists the patch files on this Mac without Logic; scan: 'both' gives both. If the Library was hidden it is shown for the call and hidden again. The Library lists what fits the selected track. LOGIC 13 has no Library folders: its Browser files sounds by TAGS. library {} gives the sound count, the first names and every tag by group; {path: 'Bass'} or {path: 'Genre\\/House'} lists the sounds with those tags (tags combine: 'House\\/Bass'); a last segment that is a sound name checks it ('Bass\\/Deep Sub Bass'), and load: true, confirmed: true loads it on the selected track; scan: 'panel' lists every sound name and tag (tags: ['Bass'] or by_tag: true, about 3 minutes, for per-tag lists). Filters set by the call are removed afterwards; filters already set are removed and named (browser_filters_removed).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:local_menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"local_menu\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"List or press the local menu bar of an area or editor (Edit, Functions, View…).\",\"tool\":\"logic\",\"usage\":\"local_menu {menu: 'Edit' | 'Functions' | 'View' | 'Options' | 'Lanes' | 'Layout' | 'Audio File', area?: 'tracks' | 'mixer', window?: 'Piano Roll', index?, path?, confirmed?}. No path, or a path ending on a submenu, only lists.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:marker": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"marker\",\"domain\":\"transport\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"List, create, rename, move, delete markers, or jump to one.\",\"tool\":\"logic\",\"usage\":\"marker {} lists (bar, name). {action: 'create', bar?, name?} | {action: 'create', markers: [{bar: 1, name: 'Intro'}, {bar: 9, name: 'Verse'}]} (several in one call, much faster than one call each) | {action: 'rename', marker | number | bar, to} | {action: 'move', marker, to_bar} | {action: 'delete', marker}, each with confirmed: true. {action: 'goto', marker} is free. Rename writes the name field without any keystroke; Logic comes to the front for a second.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"menu\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Press any menu-bar item by its path.\",\"tool\":\"logic\",\"usage\":\"menu {path: 'File > Bounce > Regions in Place…', confirmed?, activate?}. Reports what appeared: windows, dialog or sheet (described), check mark before and after; verified is true only when a check mark flipped, since the effect of any other item cannot be known here. View, navigation and selection items are free; everything else needs confirmed: true. Never pressed: reset settings, key command initialisation or import, quit, share and mail, downloads, clean up, delete files. activate: true brings Logic to the front first (the Edit menu is only complete then).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:menu_list": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"menu_list\",\"domain\":\"menus\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the menu bar, or one menu or submenu.\",\"tool\":\"logic\",\"usage\":\"menu_list {path?: 'File > Export'}. Each entry: title, shortcut, enabled, checked, submenu. Read-only. An item can read disabled until its menu has been opened once.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:midi": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"midi\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Play live MIDI into Logic through a virtual port: notes, chords, controllers, program change, pitch bend, sequences, MMC.\",\"tool\":\"logic\",\"usage\":\"midi {} lists the MIDI ports of this Mac and ours ('Nucleus Blast'). With confirmed: true: midi {action: 'note', pitch, velocity?: 100, duration_ms?: 500, channel?: 1} | {action: 'chord', pitches: [60, 64, 67], …} | {action: 'cc', controller, value} | {action: 'program', program} | {action: 'pitch_bend', value: -8192…8191} | {action: 'aftertouch', pressure, pitch?} | {action: 'sysex', bytes: [240, …, 247]} | {action: 'play', notes: 'pitch,offsetMs,durMs[,velocity[,channel]];…'} (played in real time, 2 minutes at most) | {action: 'mmc', mmc: 'play' | 'stop' | 'record' | 'pause' | 'rewind' | 'fast_forward' | 'locate', seconds?, start_hours?: 1} | {action: 'panic'} | {action: 'step', pitch | pitches: [60, 62, 64], velocity?} (step input: each pitch is written into the region open in the Piano Roll at the playhead, which moves one step; 'MIDI In (Step Record)' is turned on for the call; each note is read back). Logic receives the port like a keyboard: what is sent is played by the selected or armed software instrument track, can be heard, and is recorded when Logic records. Sound cannot be read back: verified stays false, except for MMC play and stop.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:mixer": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"mixer\",\"domain\":\"mixer\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read the whole mixer at once: level, pan, mute, solo, plug-ins and output of every strip.\",\"tool\":\"logic\",\"usage\":\"mixer {} is read-only. One row per strip, left to right: track (the mixer index other commands take), strip name, db, pan, mute, solo, armed, inserts with their slot, output, kind, and track_list_index when the strip belongs to a track.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:mouse": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"mouse\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"A real mouse gesture on a named element, checked before it acts.\",\"tool\":\"logic\",\"usage\":\"mouse {action: 'click' | 'double_click' | 'drag', target: 'region' | 'track' | 'lane' | 'strip' | 'ruler' | 'cycle', name?, index?, fx?, fy?, bar?, and for drag: to_fx \\/ to_fy | to_bar | bars | dx \\/ dy, confirmed: true}. Logic comes to the front; refused while the user types or moves the mouse; nothing happens unless the element under the pointer is the named target; the pointer is put back. Reported verified: false, since the effect of a free gesture cannot be read: check with another command.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:mute": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"mute\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a channel strip's mute.\",\"tool\":\"logic\",\"usage\":\"mute {track_index: position in the track list} reaches a track by its place in the track list (selected, pressed on its inspector strip, read back in its header), even when several tracks share a name or the Mixer is hidden; a hidden inspector is shown for the call and hidden again. mute {strip | track} reads (from the track header, always up to date). Add on: true | false (or toggle: true) and confirmed: true to set it; read back. When the strip's button is off screen the Mixer is opened in a separate window, used, and closed.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:new_tracks": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"new_tracks\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Create tracks (audio, software instrument, Drummer and other Session Players, pattern).\",\"tool\":\"logic\",\"usage\":\"new_tracks {type: 'audio' | 'midi' | 'pattern' | 'session_player', kind?: 'Software Instrument' | 'External MIDI' | 'Drummer' | 'Bass Player' | 'Keyboard Player' | 'Mic or Line' | 'Guitar or Bass', count?: 1..16, open_library?: false, load_default_patch?, confirmed: true}. Fills Track > New Tracks… and returns the created tracks, with created_track_index: the place of the first one in the track list, when Logic shows it selected (use it with arm {track_index}).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:open": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"open\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Open a plug-in window.\",\"tool\":\"logic\",\"usage\":\"open {track: mixer index, slot: 0 = top}. The window title is the track name. Every plug-in command also accepts {window: 'track name', plugin?: 'name'} to address a window that is already open, without the Mixer.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:options": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"options\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the choices of a pop-up or radio parameter.\",\"tool\":\"logic\",\"usage\":\"options {track, slot | window, param}.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:output": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"output\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a strip's output.\",\"tool\":\"logic\",\"usage\":\"output {track} reads. Add path: 'Bus > Bus 5' | 'Bus 5' | 'Output > Stereo Output' | 'No Output' and confirmed: true to set it. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:pan": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"pan\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a channel strip pan.\",\"tool\":\"logic\",\"usage\":\"pan {strip | track} reads. Add value: -64..63 (0 = centre) and confirmed: true to set it. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:panel": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"panel\",\"domain\":\"transport\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read, show or hide a panel of the main window.\",\"tool\":\"logic\",\"usage\":\"panel {name: 'Mixer' | 'Library' | 'Inspector' | 'Editors' | 'Loop Browser' | 'Browsers' | 'Smart Controls' | 'List Editors' | 'Note Pads' | 'Toolbar' | 'Quick Help'} reads. Add on: true | false to show or hide (read back), or toggle: true to flip. Mixer and Editors share the bottom of the window.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:params": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"params\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List every parameter of a plug-in, with its value and range.\",\"tool\":\"logic\",\"usage\":\"params {track, slot | window, filter?: 'text'}. Switches the window to Controls view and lists each parameter: name, kind (slider | popup | checkbox | radio), raw value, min, max, displayed text ('45 %', '5000 Hz'). Works for any Apple or third-party plug-in.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:patch_save": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"patch_save\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Save the sound of one track (instrument, effects, settings) as a Library patch.\",\"tool\":\"logic\",\"usage\":\"patch_save {name: 'My Pad', index?: track list position | track_name?: 'Pad', confirmed: true}. The track is selected alone, the Library's Save… button is pressed (Logic 13: the Browser's More (…) menu > Save Patch for Selected Track…), the name is written in 'Save Patch as…' and the patch is read back on disk (~\\/Music\\/Audio Music Apps\\/Patches\\/Instrument\\/<name>.patch). Nothing is ever overwritten: a name already taken is refused before anything opens. The project does not change; Logic 13 renames the track after the saved patch (reported in track_after). The patch then loads anywhere with instrument {name}. The answer lists the sample files the sound needs (needs).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:plugin_list": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"plugin_list\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the plug-ins this Mac offers, read live from Logic's plug-in menu (Apple and third-party).\",\"tool\":\"logic\",\"usage\":\"plugin_list {} lists the root: Apple's categories and 'Audio Units'. plugin_list {path: 'Dynamics' | 'Audio Units > Valhalla DSP, LLC', deep?: false, track?} goes down; deep: true also reads one level below each entry (slower). Read-only: the menu is opened on an empty effect slot, read, and closed without choosing. A full path works with insert.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:preset": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"preset\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Load a plug-in preset.\",\"tool\":\"logic\",\"usage\":\"preset {track, slot | window, name: 'Category > Preset', confirmed: true} loads it straight from the menu. preset {name: 'Preset', confirmed: true} or {step: 'next' | 'previous', max_steps?, confirmed: true} steps the header buttons until the name shows. WARNING: loading a preset replaces unsaved tweaks. The name is read back in the header.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:preset_menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"preset_menu\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Browse a plug-in's preset menu.\",\"tool\":\"logic\",\"usage\":\"preset_menu {track, slot | window, path?: 'Category'}. Lists the header preset menu (categories, then a category's presets) read live. Read-only.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:preset_save": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"preset_save\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Save a plug-in's current settings as a preset.\",\"tool\":\"logic\",\"usage\":\"preset_save {track, slot | window, name, confirmed: true}. Uses the header menu > Save As…, so the preset appears in preset_menu and reloads with preset. Works for third-party Audio Units.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:project": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"project\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read the project, or create, open, save, close a project, or switch between open projects.\",\"tool\":\"logic\",\"usage\":\"project {} reads: name, file, tempo, play state, visible tracks and regions, and the other open projects. project {action: 'new', type?: 'audio' | 'midi' | 'session_player', kind?, count?: 1..16, name?: 'Song', in?: '~\\/Desktop', confirmed: true} creates a project in ONE call: with type \\/ count its first tracks are created (e.g. 12 audio tracks), with name it is saved as a project folder <in>\\/<name>\\/<name>.logicx (in defaults to the Desktop; an existing folder is never overwritten). Works from Logic's 'Choose a Project' window too. Without them Logic's New Track sheet is returned: fill it with new_tracks (which takes the open sheet), never Cancel it (Logic would close the new project). A new project is untitled: save it where it belongs with save_as. project {action: 'open', path: '\\/…\\/Song.logicx', confirmed: true} opens a project without any file panel. project {action: 'save', confirmed: true} saves and proves it by the file's write time. project {action: 'save_as', path: '\\/…\\/New Name.logicx', confirmed: true} saves under a new name and place, never over an existing file (when Logic's panel writes elsewhere, the project is closed, moved to path and reopened). project {action: 'close', name: 'exact current project name', unsaved?: 'save' | 'discard', confirmed: true} closes it; without unsaved, Logic's save question is returned. project {action: 'switch', name} makes another open project the one commands act on.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:project_audit": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"project_audit\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Go round the project before a bounce or an export: what would go wrong, and what to tidy.\",\"tool\":\"logic\",\"usage\":\"project_audit {markers?: true} is read-only. Returns status (clean | attention | blocked), findings (code, severity info | warn | blocker, area, message, tracks) and cleanup steps: forgotten solos, armed tracks, duplicate or default track names, empty tracks, MIDI regions without an instrument, an open dialog, a project never saved, cycle on, no markers. Plug-ins and instruments are read only when the Mixer is shown. markers: true opens the Marker List for a moment to read it.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:project_cleanup": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"project_cleanup\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"List the tidy-up steps of the project, or apply one.\",\"tool\":\"logic\",\"usage\":\"project_cleanup {} (or action: 'plan') lists the steps the project needs now, read-only. project_cleanup {action: 'apply', step: '<id>', confirmed: true} applies one: clear_solo, clear_arm, show_mixer, rename_default_names and rename_duplicates_<name> (both with names: {\\\"<track index>\\\": \\\"new name\\\"}). The plan is rebuilt at each call, so only a step the project still needs can run; review_empty_tracks and plan_markers are decisions, returned with the command to run by hand.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:record": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"record\",\"domain\":\"transport\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Start or stop recording, and tell what was recorded.\",\"tool\":\"logic\",\"usage\":\"record {} reads: recording or not, armed tracks, selected track. record {action: 'start', confirmed: true} starts (Logic records on the armed tracks, or on the selected one; the song plays out loud; a count-in may run first; with Cycle on it starts at the cycle start, not at the playhead). record {action: 'stop'} stops and lists the new regions. A Logic question before recording is returned, never answered.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:redo": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"redo\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Tell what Redo would redo, or redo.\",\"tool\":\"logic\",\"usage\":\"redo {} | redo {steps: 1..20, confirmed: true}. Same rules as undo.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:region_get": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"region_get\",\"domain\":\"tracks\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read the Region inspector of the selected (or named) region.\",\"tool\":\"logic\",\"usage\":\"region_get {region?: 'exact name', index?}. Lists every inspector parameter: Mute, Loop, Quantize, Q-Swing, Transpose, Velocity Offset, and Delay, Gain, fades under 'More'.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:region_menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"region_menu\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Mute or unmute a region, or open Stem Splitter, from its right-click menu.\",\"tool\":\"logic\",\"usage\":\"region_menu {region: 'exact name', index?, item: 'Mute Regions\\/Cells' | 'Unmute Regions\\/Cells' | 'Stem Splitter…', confirmed: true}. On Logic 12.3.1 'Mute Regions\\/Cells' toggles (there is no Unmute item): give the name as shown, ', muted' included, to unmute. Read back on that region. Only these items are pressed. For any other item use context_menu.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:region_move": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"region_move\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Drag a region along the timeline (real, verified mouse gesture).\",\"tool\":\"logic\",\"usage\":\"region_move {region, index?, bars: +2 | to_bar: 9, confirmed: true}. Logic comes to the front; refused while the user types or moves the mouse; the element under the pointer must be the named region. The region is read back. Needs one visible region with whole-bar boundaries to measure the timeline. Go back with undo, never with the opposite gesture (Logic snaps to the grid).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:region_resize": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"region_resize\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Drag a region border (real, verified mouse gesture).\",\"tool\":\"logic\",\"usage\":\"region_resize {region, index?, edge: 'end' | 'start', bars: -1, confirmed: true}. Same rules as region_move. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:region_set": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"region_set\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Write one Region inspector parameter (transpose, quantize, loop, gain…).\",\"tool\":\"logic\",\"usage\":\"region_set {region?, index?, param: 'Transpose' | 'Quantize' | 'Loop' | 'Mute' | 'Q-Swing' | 'Velocity Offset' | 'Delay' | 'Gain' | …, value | on | option, confirmed: true}. Opens 'More' when needed. `option` is the item's exact title ('1\\/8 Triplet (1\\/12)', '1\\/16 Swing B'), or a path 'Submenu > Item' when the menu has submenus; region_set {region, param} without option lists the options. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:select": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"select\",\"domain\":\"tracks\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the regions and the selection, or select regions.\",\"tool\":\"logic\",\"usage\":\"select {} lists visible regions and which are selected. select {regions: ['name', …] | region: 'name', index?, exclusive?: true, all_matches?} selects them (no editor opens), read back. select {none: true} clears the selection.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:send": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"send\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Route a send to a bus (or remove it).\",\"tool\":\"logic\",\"usage\":\"send {track, slot, bus: 3 | 'Bus 3' | 'none', mode?: 'Post Fader' | 'Pre Fader' | 'Post Pan' | 'Independent Pan', confirmed: true}. Choosing a new bus may create an Aux strip. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:send_level": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"send_level\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Set a send level, in dB.\",\"tool\":\"logic\",\"usage\":\"send_level {track, slot, db: -12 | '-inf', confirmed: true}. Turns the send knob step by step with readback. Range -inf to +6 dB.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:sends": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"sends\",\"domain\":\"mixer\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List a strip's sends: destination, mode, level in dB.\",\"tool\":\"logic\",\"usage\":\"sends {track: mixer index}. Send slot 0 is the top one. Each destination is read from the slot menu, then the menu is closed.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:sequence": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"sequence\",\"domain\":\"files\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Write notes as a MIDI region on a new track.\",\"tool\":\"logic\",\"usage\":\"sequence {notes: 'pitch,offsetMs,durMs[,velocity[,channel]];…', bar?: 1, tempo?: project tempo, time_signature?: '4\\/4', confirmed: true}. Pitch 60 = middle C. Writes a MIDI file and imports it on a NEW track; the new region is read back. Bars are counted in time_signature (give it when the song is not in 4\\/4). Playback is stopped and the playhead is left at bar 1.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:session_player": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"session_player\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a Session Player (Drummer, Bass, Keyboard): complexity, intensity, swing, kit pieces.\",\"tool\":\"logic\",\"usage\":\"session_player {region?: 'exact name'} reads the editor: sliders with min and max, Swing Type, patterns, view. To write: {region?, param: 'Complexity' | 'Intensity' | 'Fill Amount' | 'Fill Complexity' | 'Swing', value, swing_type?: '8th' | '16th', view?: 'Main' | 'Details' | 'Manual', toggle?: 'Kick' | 'Snare' | 'Swing lock' | … with on, regenerate?: true, confirmed: true}. Everything is checked before the first write. Regenerate is never reported verified: listen to it. The editor is shown for the time of the command, then the bottom of the window is put back as it was (keep_editor: true leaves it shown).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:set": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"set\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Write one plug-in parameter and read it back.\",\"tool\":\"logic\",\"usage\":\"set {track, slot | window, param: 'name from params', value? | display? | option? | on?, confirmed: true}. Slider: value (raw units) or display (the number in the displayed unit: 2000 for 2000 Hz, 2.5 for 2.5 s). Pop-up or radio: option (exact title). Checkbox: on. Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:sidechain": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"sidechain\",\"domain\":\"plugins\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a plug-in's side chain source.\",\"tool\":\"logic\",\"usage\":\"sidechain {track, slot | window} reads the source and lists the Audio and Inst sources. Add path: 'Audio > Drums' | 'Bus > Bus 3' | 'Internal' and confirmed: true to set it (a unique name prefix is enough). Read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:solo": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"solo\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set a channel strip's solo.\",\"tool\":\"logic\",\"usage\":\"solo {track_index: position in the track list} reaches a track by its place in the track list (selected, pressed on its inspector strip, read back in its header), even when several tracks share a name or the Mixer is hidden; a hidden inspector is shown for the call and hidden again. solo {strip | track} reads. Add on: true | false (or toggle: true) and confirmed: true to set it; read back. Same rules as mute.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:stem_split": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"stem_split\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Split an audio region into stems (vocals, drums, bass, other…).\",\"tool\":\"logic\",\"usage\":\"stem_split {region: 'exact name', confirmed: true}. Runs Stem Splitter with its current preset and reads back the stem regions it created.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:strip_menu": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"strip_menu\",\"domain\":\"mixer\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Browse a strip's Setting menu (channel strip settings).\",\"tool\":\"logic\",\"usage\":\"strip_menu {track, path?: 'Vocal' | 'Vocal > <sub>'}. Lists the entries at that level (root when omitted) and closes the menu. Read-only.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:strip_setting": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"strip_setting\",\"domain\":\"mixer\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Load a channel strip setting (replaces the strip's plug-ins).\",\"tool\":\"logic\",\"usage\":\"strip_setting {track, path: 'Vocal > <sub> > <setting>', confirmed: true}. REPLACES the strip's plug-ins. Reports the strip's inserts after loading.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:support": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"support\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Gather what to attach to a request for help: health, recent calls, recent failures.\",\"tool\":\"logic\",\"usage\":\"support {} is read-only. save: true and confirmed: true also write the report to the Desktop. Read it before sharing: recent calls show their parameters.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:template": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"template\",\"domain\":\"start\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Open a ready-made production setup (tracks, sounds, regions, bus) as a new project, in about two seconds.\",\"tool\":\"logic\",\"usage\":\"template {} lists the templates (template {genre: 'afro house'} lists one family: its beat, its full track, its blocks). template {name: 'afro house beat'} previews one. A block of the open project's genre can be asked by its part alone: template {name: 'pad', confirmed: true} (or part: 'pad') adds the pad of the genre the open project was started from; give genre: 'techno' to choose another, and if the genre cannot be told the answer lists the choices. A block (a template with no project of its own) is always added to the open project. template {name, tempo?: 132, save_as?: 'My Song', in?: '~\\/Music\\/Logic', play?: true, unsaved?: 'save' | 'discard', confirmed: true} copies the template project under a new name (never over an existing project; the template itself is never opened), opens the copy, sets the tempo, starts playback, and answers with one line: tracks, seconds, verified. With into: 'current' (and bar?: 1) the template is ADDED to the open project instead: one region on a new track, then its sound loaded on that track (about 3 to 4 s; only for templates whose listing shows this mode). Without into it opens a NEW project: when Logic asks whether to save the current one, give unsaved ('save' or 'discard') and that answer is pressed; without it the question is returned, never answered.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:tempo": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"tempo\",\"domain\":\"transport\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Read or set the project tempo.\",\"tool\":\"logic\",\"usage\":\"tempo {} reads. tempo {bpm: 124, confirmed: true} writes the tempo display without bringing Logic to the front. Whole numbers from 5 to 990.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:tempo_event": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"tempo_event\",\"domain\":\"transport\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"List, create, change, move or delete tempo changes along the song.\",\"tool\":\"logic\",\"usage\":\"tempo_event {} lists. {action: 'create' | 'set', bar, bpm} | {action: 'move', bar, to_bar} | {action: 'delete', bar}, each with confirmed: true. Whole-number tempos. The bar-1 event is the project tempo: use tempo.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:trace": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"trace\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Show what the server did lately: each call, its parameters, result and duration.\",\"tool\":\"logic\",\"usage\":\"trace {limit?: 20, failures?: false} is read-only; newest last. trace {clear: true, confirmed: true} erases the journal. The journal is also kept in a file on this Mac (its path is returned).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_delete": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"track_delete\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Delete one track (and, if you say so, its regions).\",\"tool\":\"logic\",\"usage\":\"track_delete {index: 0-based | number: 1-based | name: exact track name, with_regions?: false, confirmed: true}. Selects the track, presses Track > Delete Track and reads the track list back. A track that holds regions is only deleted with with_regions: true; otherwise Logic's question is cancelled and nothing is deleted.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_duplicate": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"track_duplicate\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Duplicate a track, with or without its regions.\",\"tool\":\"logic\",\"usage\":\"track_duplicate {index | number | name, with_content?: false, confirmed: true}. Creates a new track right below with the same channel strip settings; with_content: true also copies the regions. The new track is read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_rename": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"track_rename\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Rename a track.\",\"tool\":\"logic\",\"usage\":\"track_rename {index | number | name, to: 'new name', confirmed: true}. Selects the track, opens Track > Rename Track and writes the name without any keystroke. Logic comes to the front for a second. The track list is read back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_select": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"track_select\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Select one track, or several, without bringing Logic to the front.\",\"tool\":\"logic\",\"usage\":\"track_select {index: 0-based position in the track list | number: 1-based | name: exact track name}, or {indexes: [0, 2, 3]} | {names: ['Kick', 'Bass']} for several (e.g. before Track > Create Track Stack…). Selects those tracks and only them, then reads the selection back (index is not the mixer strip index that mixer commands call track). Several commands act on the selected track (instrument, import_audio).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_sort": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"track_sort\",\"domain\":\"tracks\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Sort the tracks (by name, creation date, channel, used or unused…).\",\"tool\":\"logic\",\"usage\":\"track_sort {by: 'Track Name' | 'Creation Date' | 'Used, Unused' | 'Instrument Name' | 'MIDI Channel' | 'Audio Channel' | 'Output Channel', confirmed: true}. The order before and after is returned; undo puts it back.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:track_stack": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"track_stack\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read, open or close one Track Stack by its arrow.\",\"tool\":\"logic\",\"usage\":\"track_stack {index | name} reads whether the stack is open. track_stack {index | name, open: true | false} shows or hides its subtracks (read back), without mouse and without bringing Logic to the front. A closed stack keeps tracks {} short: a Drum Machine Designer kit alone holds 16 to 29 subtracks. The main track of a stack is selected together with its subtracks (track_select says so).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:tracks": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"tracks\",\"domain\":\"start\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"List the tracks: index, name, selected, mute, solo, regions with their bars.\",\"tool\":\"logic\",\"usage\":\"tracks {} is read-only. `index` is 0-based and is the `track_index` of regions. Only tracks shown in the track list are listed.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:transport": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"transport\",\"domain\":\"transport\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read the transport, play, stop, pause, or step the playhead, without bringing Logic to the front.\",\"tool\":\"logic\",\"usage\":\"transport {} reads: playing, recording, position, tempo, cycle, metronome, count-in. transport {action: 'play' | 'stop' | 'pause'} presses the control-bar button and reads the play state back (Logic has no separate pause: stop leaves the playhead where it is). transport {action: 'rewind' | 'forward', bars?: 1} moves the playhead by whole bars; transport {action: 'start'} goes to bar 1.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:undo": {
+   "content": [
+    {
+     "text": "{\"changes_project\":true,\"command\":\"undo\",\"domain\":\"menus\",\"needs_confirmed\":true,\"success\":true,\"summary\":\"Tell what Undo would undo, or undo.\",\"tool\":\"logic\",\"usage\":\"undo {} tells what Edit > Undo would undo. With Logic in the background its Edit menu can be out of date: add activate: true (Logic comes to the front, its Edit menu opens for a moment and closes) to read the exact name, e.g. 'Undo Load Patch'. undo {steps: 1..20, confirmed: true, activate?: true} undoes, each step read back. Read what a gesture did before undoing it.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:view": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"view\",\"domain\":\"plugins\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Switch a plug-in window between its editor and the generic Controls view.\",\"tool\":\"logic\",\"usage\":\"view {track, slot | window, mode: 'controls' | 'editor'}.\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "command:zoom": {
+   "content": [
+    {
+     "text": "{\"changes_project\":false,\"command\":\"zoom\",\"domain\":\"transport\",\"needs_confirmed\":false,\"success\":true,\"summary\":\"Read or set the zoom of the Tracks area, or fit everything in view.\",\"tool\":\"logic\",\"usage\":\"zoom {} reads the horizontal and vertical zoom sliders with their min and max. zoom {horizontal?: value, vertical?: value} sets them, read back. zoom {fit: true} toggles Logic's zoom-to-fit (selection, or all contents).\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:audit_and_tidy": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"audit_and_tidy\",\"steps\":[{\"command\":\"project_audit\",\"params\":\"{}\",\"step\":1,\"why\":\"findings by severity, and the tidy-up steps\"},{\"command\":\"project_cleanup\",\"params\":\"{action: 'apply', step: 'clear_solo', confirmed: true}\",\"step\":2,\"why\":\"one step at a time, each read back\"},{\"command\":\"project_audit\",\"params\":\"{}\",\"step\":3,\"why\":\"confirm the status moved to clean or attention\"}],\"stop_if\":\"status is blocked: solve every blocker before going on; never apply a step the user did not agree to\",\"success\":true,\"title\":\"Audit the project, then tidy it\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"before a bounce, an export, or handing the project to someone\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:bounce_ready": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"bounce_ready\",\"steps\":[{\"command\":\"project_audit\",\"params\":\"{}\",\"step\":1,\"why\":\"no solo left on, nothing recording, no dialog\"},{\"command\":\"cycle\",\"params\":\"{start, end, confirmed: true}\",\"step\":2,\"why\":\"the range to render, if not the whole song\"},{\"command\":\"bounce\",\"params\":\"{path: '\\/…\\/song.wav', format: 'wave', confirmed: true}\",\"step\":3,\"why\":\"offline bounce of the cycle range; never overwrites\"},{\"command\":\"audio_analyze\",\"params\":\"{path, min_duration_s, max_peak_db: -1}\",\"step\":4,\"why\":\"the file exists, lasts what it should, does not clip\"}],\"stop_if\":\"project_audit says blocked\",\"success\":true,\"title\":\"Bounce, and check what was written\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to render the song or a section to a file\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:export_stems": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"export_stems\",\"steps\":[{\"command\":\"export_tracks\",\"params\":\"{folder, dry_run: true}\",\"step\":1,\"why\":\"what would come out, name clashes, what would spoil it\"},{\"command\":\"project_cleanup\",\"params\":\"{action: 'apply', step: 'rename_duplicates_…', names: {…}, confirmed: true}\",\"step\":2,\"why\":\"tracks sharing a name give one file\"},{\"command\":\"export_tracks\",\"params\":\"{folder, file_type: 'WAVE', bit_depth: '24-bit', confirmed: true}\",\"step\":3,\"why\":\"the export; files are counted and listed\"},{\"command\":\"audio_analyze\",\"params\":\"{path: '<one of the files>'}\",\"step\":4,\"why\":\"spot-check a file\"}],\"stop_if\":\"the dry run lists blockers\",\"success\":true,\"title\":\"Export every track as a file\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to hand the tracks to a mixer, or to archive\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:first_look": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"first_look\",\"steps\":[{\"command\":\"health\",\"params\":\"{}\",\"step\":1,\"why\":\"permissions, Logic's language, an alert left open\"},{\"command\":\"project\",\"params\":\"{}\",\"step\":2,\"why\":\"which project, saved or not, tempo, what is visible\"},{\"command\":\"tracks\",\"params\":\"{}\",\"step\":3,\"why\":\"the track list with mute, solo and regions\"},{\"command\":\"mixer\",\"params\":\"{}\",\"step\":4,\"why\":\"levels, pans, plug-ins and outputs (show the Mixer first if it says so)\"}],\"stop_if\":\"health says ready: false, or a Logic dialog is open: fix that first\",\"success\":true,\"title\":\"First look at a session\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"at the start of every session, before touching anything\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:gain_staging": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"gain_staging\",\"steps\":[{\"command\":\"mixer\",\"params\":\"{}\",\"step\":1,\"why\":\"the current levels\"},{\"command\":\"fader\",\"params\":\"{track: n, db: -6, confirmed: true}\",\"step\":2,\"why\":\"each strip to the agreed level, read back in dB\"},{\"command\":\"bounce\",\"params\":\"{path: '\\/…\\/check.wav', start_bar, end_bar, confirmed: true}\",\"step\":3,\"why\":\"an offline bounce of the section\"},{\"command\":\"audio_analyze\",\"params\":\"{path: '<the bounce>', max_peak_db: -1, no_clipping: true}\",\"step\":4,\"why\":\"measure peak and loudness on the file\"}],\"stop_if\":\"audio_analyze fails a check: lower the levels and bounce again\",\"success\":true,\"title\":\"Prepare gain staging\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"before mixing: every fader at a known level, no clipping, headroom on the output\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:insert_and_match_gain": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"insert_and_match_gain\",\"steps\":[{\"command\":\"bounce\",\"params\":\"{path: '\\/…\\/before.wav', confirmed: true}\",\"step\":1,\"why\":\"a reference bounce before\"},{\"command\":\"audio_analyze\",\"params\":\"{path}\",\"step\":2,\"why\":\"its loudness (LUFS)\"},{\"command\":\"insert\",\"params\":\"{track, path, confirmed: true}\",\"step\":3,\"why\":\"the plug-in\"},{\"command\":\"bounce\",\"params\":\"{path: '\\/…\\/after.wav', confirmed: true}\",\"step\":4,\"why\":\"the same range after\"},{\"command\":\"audio_analyze\",\"params\":\"{path, min_lufs: ref - 0.5, max_lufs: ref + 0.5}\",\"step\":5,\"why\":\"same loudness within half a dB\"}],\"stop_if\":\"loudness differs: adjust the plug-in's output gain with set, then measure again\",\"success\":true,\"title\":\"Insert a plug-in and check the level did not jump\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to compare with and without a plug-in at equal loudness\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:marker_plan": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"marker_plan\",\"steps\":[{\"command\":\"marker\",\"params\":\"{}\",\"step\":1,\"why\":\"what already exists\"},{\"command\":\"marker\",\"params\":\"{action: 'create', bar: 1, name: 'Intro', confirmed: true}\",\"step\":2,\"why\":\"one marker per section, each read back in the Marker List\"},{\"command\":\"marker\",\"params\":\"{action: 'goto', marker: 'Drop'}\",\"step\":3,\"why\":\"check that navigation by name works\"}],\"stop_if\":\"two markers start in the same bar: ask which name is right\",\"success\":true,\"title\":\"Lay out the song with markers\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to name the sections (intro, verse, drop…) so that 'go to the drop' works\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:midi_sketch": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"midi_sketch\",\"steps\":[{\"command\":\"new_tracks\",\"params\":\"{type: 'midi', kind: 'Software Instrument', confirmed: true}\",\"step\":1,\"why\":\"a track to hold the idea\"},{\"command\":\"library\",\"params\":\"{path: 'Synthesizer\\/Pad'}\",\"step\":2,\"why\":\"see what patches exist; load one with load: true\"},{\"command\":\"sequence\",\"params\":\"{notes: '60,0,480;64,480,480;67,960,960', bar: 1, confirmed: true}\",\"step\":3,\"why\":\"writes the notes as a region on a NEW track, read back\"},{\"command\":\"transport\",\"params\":\"{action: 'play'}\",\"step\":4,\"why\":\"the user listens: the ears decide\"}],\"stop_if\":\"the region does not read back on the track\",\"success\":true,\"title\":\"Sketch a MIDI idea\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to put notes on a new software instrument track\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:plugin_chain": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"plugin_chain\",\"steps\":[{\"command\":\"plugin_list\",\"params\":\"{}\",\"step\":1,\"why\":\"what is installed, Apple and third party, read live\"},{\"command\":\"insert\",\"params\":\"{track, path: 'EQ > Channel EQ', configuration: 'Stereo', confirmed: true}\",\"step\":2,\"why\":\"placed after the last plug-in, or in slot\"},{\"command\":\"params\",\"params\":\"{track, slot}\",\"step\":3,\"why\":\"the plug-in's parameters and their ranges\"},{\"command\":\"set\",\"params\":\"{track, slot, param, value, confirmed: true}\",\"step\":4,\"why\":\"each value read back as Logic displays it\"}],\"stop_if\":\"an insert does not read back in the slot\",\"success\":true,\"title\":\"Plan and build a plug-in chain\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to put an EQ, a compressor… on a strip in a chosen order\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:record_take": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"record_take\",\"steps\":[{\"command\":\"arm\",\"params\":\"{strip, only: true, confirmed: true}\",\"step\":1,\"why\":\"this track and no other\"},{\"command\":\"control_bar\",\"params\":\"{name: 'Count In'}\",\"step\":2,\"why\":\"count-in and metronome as wanted\"},{\"command\":\"goto\",\"params\":\"{bar}\",\"step\":3,\"why\":\"where the take starts (with the cycle on, recording starts at the cycle start)\"},{\"command\":\"record\",\"params\":\"{action: 'start', confirmed: true}\",\"step\":4,\"why\":\"the song plays out loud\"},{\"command\":\"record\",\"params\":\"{action: 'stop', confirmed: true}\",\"step\":5,\"why\":\"stops and tells which region was recorded\"}],\"stop_if\":\"Logic answers 'No input source selected!': the audio track has no input; choose one in Logic (hardware inputs are not set by this server)\",\"success\":true,\"title\":\"Record a take\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to record audio or MIDI on one track\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:session_plan": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"session_plan\",\"steps\":[{\"command\":\"tempo\",\"params\":\"{bpm: 124, confirmed: true}\",\"step\":1,\"why\":\"the project tempo, read back\"},{\"command\":\"new_tracks\",\"params\":\"{type: 'session_player', kind: 'Drummer', confirmed: true}\",\"step\":2,\"why\":\"a drummer to play along\"},{\"command\":\"session_player\",\"params\":\"{region, param: 'Intensity', value, confirmed: true}\",\"step\":3,\"why\":\"its complexity, intensity, fills\"},{\"command\":\"new_tracks\",\"params\":\"{type: 'audio', count: 2, confirmed: true}\",\"step\":4,\"why\":\"tracks for recording\"},{\"command\":\"marker\",\"params\":\"{action: 'create', bar, name, confirmed: true}\",\"step\":5,\"why\":\"the sections\"}],\"stop_if\":\"a New Tracks sheet stays open: read it with dialog {}\",\"success\":true,\"title\":\"Build a session skeleton\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"to start a track: tempo, tracks, markers, a drummer\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "recipe:undo_safely": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"id\":\"undo_safely\",\"steps\":[{\"command\":\"undo\",\"params\":\"{activate: true}\",\"step\":1,\"why\":\"reads exactly what Undo would undo (Logic comes to the front for a moment)\"},{\"command\":\"undo\",\"params\":\"{confirmed: true}\",\"step\":2,\"why\":\"one step\"},{\"command\":\"tracks\",\"params\":\"{}\",\"step\":3,\"why\":\"read the project to confirm\"}],\"stop_if\":\"the step named is not the one you meant: never chain undos blindly\",\"success\":true,\"title\":\"Undo one step, knowing which\",\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true,\"when\":\"after a gesture that should be taken back\"}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  },
+  "topic:recipes": {
+   "content": [
+    {
+     "text": "{\"command\":\"help\",\"count\":12,\"note\":\"a recipe changes nothing: it is the order of calls for a common job. help {topic: 'recipes', recipe: '<id>'} gives its steps\",\"recipes\":[{\"id\":\"first_look\",\"title\":\"First look at a session\",\"when\":\"at the start of every session, before touching anything\"},{\"id\":\"audit_and_tidy\",\"title\":\"Audit the project, then tidy it\",\"when\":\"before a bounce, an export, or handing the project to someone\"},{\"id\":\"midi_sketch\",\"title\":\"Sketch a MIDI idea\",\"when\":\"to put notes on a new software instrument track\"},{\"id\":\"marker_plan\",\"title\":\"Lay out the song with markers\",\"when\":\"to name the sections (intro, verse, drop…) so that 'go to the drop' works\"},{\"id\":\"gain_staging\",\"title\":\"Prepare gain staging\",\"when\":\"before mixing: every fader at a known level, no clipping, headroom on the output\"},{\"id\":\"session_plan\",\"title\":\"Build a session skeleton\",\"when\":\"to start a track: tempo, tracks, markers, a drummer\"},{\"id\":\"plugin_chain\",\"title\":\"Plan and build a plug-in chain\",\"when\":\"to put an EQ, a compressor… on a strip in a chosen order\"},{\"id\":\"insert_and_match_gain\",\"title\":\"Insert a plug-in and check the level did not jump\",\"when\":\"to compare with and without a plug-in at equal loudness\"},{\"id\":\"bounce_ready\",\"title\":\"Bounce, and check what was written\",\"when\":\"to render the song or a section to a file\"},{\"id\":\"export_stems\",\"title\":\"Export every track as a file\",\"when\":\"to hand the tracks to a mixer, or to archive\"},{\"id\":\"record_take\",\"title\":\"Record a take\",\"when\":\"to record audio or MIDI on one track\"},{\"id\":\"undo_safely\",\"title\":\"Undo one step, knowing which\",\"when\":\"after a gesture that should be taken back\"}],\"success\":true,\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true}",
+     "type": "text"
+    }
+   ],
+   "isError": false
+  }
+ },
+ "initialize": {
+  "capabilities": {
+   "resources": {
+    "listChanged": false,
+    "subscribe": false
+   },
+   "tools": {
+    "listChanged": false
+   }
+  },
+  "instructions": "Nucleus Blast drives Logic Pro on this Mac through macOS Accessibility. One tool, `logic`, takes a `command` and its `params`. Every command reads its result back and says `verified: true` only when Logic showed the expected state. Commands that change the project need `confirmed: true`. A Logic dialog is never answered on its own: its text is returned so the user can decide. Start with `health {}` to check permissions, then `project {}` and `tracks {}` to see the project; `help {}` lists every command. It does not listen to audio and it does not compose: the producer decides, the tool executes and reads back.",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+   "name": "nucleus-blast",
+   "title": "Nucleus Blast · Logic Pro MCP",
+   "version": "0.1.0"
+  }
+ },
+ "resources": [
+  {
+   "description": "Permissions, Logic's edition, version and language, project window.",
+   "mimeType": "application/json",
+   "name": "Health",
+   "uri": "logic://health"
+  },
+  {
+   "description": "Name, file, tempo, play state, what is visible.",
+   "mimeType": "application/json",
+   "name": "Project",
+   "uri": "logic://project"
+  },
+  {
+   "description": "The track list: name, selected, mute, solo, regions with their bars.",
+   "mimeType": "application/json",
+   "name": "Tracks",
+   "uri": "logic://tracks"
+  },
+  {
+   "description": "Playing, recording, position, tempo, cycle, metronome, count-in.",
+   "mimeType": "application/json",
+   "name": "Transport",
+   "uri": "logic://transport"
+  },
+  {
+   "description": "Every control-bar switch with its state.",
+   "mimeType": "application/json",
+   "name": "Control bar",
+   "uri": "logic://control-bar"
+  },
+  {
+   "description": "Every strip: level in dB, pan, mute, solo, plug-ins, instrument, output.",
+   "mimeType": "application/json",
+   "name": "Mixer",
+   "uri": "logic://mixer"
+  },
+  {
+   "description": "The markers (opens the Marker List for a moment).",
+   "mimeType": "application/json",
+   "name": "Markers",
+   "uri": "logic://markers"
+  },
+  {
+   "description": "What would spoil a bounce or an export, read-only.",
+   "mimeType": "application/json",
+   "name": "Project audit",
+   "uri": "logic://project/audit"
+  },
+  {
+   "description": "The tidy-up steps the project needs now.",
+   "mimeType": "application/json",
+   "name": "Cleanup plan",
+   "uri": "logic://project/cleanup-plan"
+  },
+  {
+   "description": "The server's virtual MIDI port and the MIDI destinations of this Mac.",
+   "mimeType": "application/json",
+   "name": "MIDI ports",
+   "uri": "logic://midi/ports"
+  },
+  {
+   "description": "What the Library shows: filter, columns, open path.",
+   "mimeType": "application/json",
+   "name": "Library",
+   "uri": "logic://library"
+  },
+  {
+   "description": "Patch files on this Mac, counted by folder (no Logic needed).",
+   "mimeType": "application/json",
+   "name": "Library on disk",
+   "uri": "logic://library/disk"
+  },
+  {
+   "description": "The plug-in menu read live: Apple and third party (opens a menu for a moment).",
+   "mimeType": "application/json",
+   "name": "Plug-ins",
+   "uri": "logic://plugins"
+  },
+  {
+   "description": "The Session Player editor of the selected region, if any.",
+   "mimeType": "application/json",
+   "name": "Session Players",
+   "uri": "logic://session-players"
+  },
+  {
+   "description": "Every command by domain, with one line each.",
+   "mimeType": "application/json",
+   "name": "Commands",
+   "uri": "logic://commands"
+  },
+  {
+   "description": "The order of calls for common jobs (audit, bounce, export, record…).",
+   "mimeType": "application/json",
+   "name": "Recipes",
+   "uri": "logic://recipes"
+  },
+  {
+   "description": "What the server did lately.",
+   "mimeType": "application/json",
+   "name": "Recent calls",
+   "uri": "logic://trace"
+  }
+ ],
+ "static_resources": {
+  "logic://commands": {
+   "contents": [
+    {
+     "mimeType": "application/json",
+     "text": "{\"command\":\"help\",\"count\":87,\"domains\":[{\"commands\":[{\"changes_project\":false,\"command\":\"help\",\"needs_confirmed\":false,\"summary\":\"List the commands, or explain one.\"},{\"changes_project\":true,\"command\":\"batch\",\"needs_confirmed\":true,\"summary\":\"Run several commands in a row, stopping at the first one that does not succeed.\"},{\"changes_project\":false,\"command\":\"trace\",\"needs_confirmed\":false,\"summary\":\"Show what the server did lately: each call, its parameters, result and duration.\"},{\"changes_project\":true,\"command\":\"support\",\"needs_confirmed\":true,\"summary\":\"Gather what to attach to a request for help: health, recent calls, recent failures.\"},{\"changes_project\":false,\"command\":\"health\",\"needs_confirmed\":false,\"summary\":\"Check permissions, Logic's edition, version and language, and the project window.\"},{\"changes_project\":true,\"command\":\"project\",\"needs_confirmed\":true,\"summary\":\"Read the project, or create, open, save, close a project, or switch between open projects.\"},{\"changes_project\":true,\"command\":\"app\",\"needs_confirmed\":true,\"summary\":\"Tell whether Logic Pro is running, launch it, or quit it.\"},{\"changes_project\":false,\"command\":\"project_audit\",\"needs_confirmed\":false,\"summary\":\"Go round the project before a bounce or an export: what would go wrong, and what to tidy.\"},{\"changes_project\":true,\"command\":\"project_cleanup\",\"needs_confirmed\":true,\"summary\":\"List the tidy-up steps of the project, or apply one.\"},{\"changes_project\":false,\"command\":\"tracks\",\"needs_confirmed\":false,\"summary\":\"List the tracks: index, name, selected, mute, solo, regions with their bars.\"},{\"changes_project\":false,\"command\":\"track_select\",\"needs_confirmed\":false,\"summary\":\"Select one track, or several, without bringing Logic to the front.\"},{\"changes_project\":false,\"command\":\"track_stack\",\"needs_confirmed\":false,\"summary\":\"Read, open or close one Track Stack by its arrow.\"},{\"changes_project\":true,\"command\":\"template\",\"needs_confirmed\":true,\"summary\":\"Open a ready-made production setup (tracks, sounds, regions, bus) as a new project, in about two seconds.\"}],\"domain\":\"start\",\"title\":\"Start here\"},{\"commands\":[{\"changes_project\":false,\"command\":\"transport\",\"needs_confirmed\":false,\"summary\":\"Read the transport, play, stop, pause, or step the playhead, without bringing Logic to the front.\"},{\"changes_project\":true,\"command\":\"record\",\"needs_confirmed\":true,\"summary\":\"Start or stop recording, and tell what was recorded.\"},{\"changes_project\":false,\"command\":\"control_bar\",\"needs_confirmed\":false,\"summary\":\"List or set the control-bar switches: metronome, count-in, replace, autopunch, solo…\"},{\"changes_project\":false,\"command\":\"goto\",\"needs_confirmed\":false,\"summary\":\"Move the playhead to a bar (and beat), or by a number of bars.\"},{\"changes_project\":true,\"command\":\"cycle\",\"needs_confirmed\":true,\"summary\":\"Read or set the cycle (loop) range.\"},{\"changes_project\":true,\"command\":\"tempo\",\"needs_confirmed\":true,\"summary\":\"Read or set the project tempo.\"},{\"changes_project\":true,\"command\":\"tempo_event\",\"needs_confirmed\":true,\"summary\":\"List, create, change, move or delete tempo changes along the song.\"},{\"changes_project\":true,\"command\":\"marker\",\"needs_confirmed\":true,\"summary\":\"List, create, rename, move, delete markers, or jump to one.\"},{\"changes_project\":false,\"command\":\"zoom\",\"needs_confirmed\":false,\"summary\":\"Read or set the zoom of the Tracks area, or fit everything in view.\"},{\"changes_project\":false,\"command\":\"panel\",\"needs_confirmed\":false,\"summary\":\"Read, show or hide a panel of the main window.\"}],\"domain\":\"transport\",\"title\":\"Transport, time and view\"},{\"commands\":[{\"changes_project\":true,\"command\":\"new_tracks\",\"needs_confirmed\":true,\"summary\":\"Create tracks (audio, software instrument, Drummer and other Session Players, pattern).\"},{\"changes_project\":true,\"command\":\"track_delete\",\"needs_confirmed\":true,\"summary\":\"Delete one track (and, if you say so, its regions).\"},{\"changes_project\":true,\"command\":\"track_rename\",\"needs_confirmed\":true,\"summary\":\"Rename a track.\"},{\"changes_project\":true,\"command\":\"track_duplicate\",\"needs_confirmed\":true,\"summary\":\"Duplicate a track, with or without its regions.\"},{\"changes_project\":true,\"command\":\"edit\",\"needs_confirmed\":true,\"summary\":\"Edit regions: cut, copy, paste, delete, split, join, duplicate, move to playhead, bounce in place, normalize.\"},{\"changes_project\":true,\"command\":\"track_sort\",\"needs_confirmed\":true,\"summary\":\"Sort the tracks (by name, creation date, channel, used or unused…).\"},{\"changes_project\":false,\"command\":\"select\",\"needs_confirmed\":false,\"summary\":\"List the regions and the selection, or select regions.\"},{\"changes_project\":false,\"command\":\"region_get\",\"needs_confirmed\":false,\"summary\":\"Read the Region inspector of the selected (or named) region.\"},{\"changes_project\":true,\"command\":\"region_set\",\"needs_confirmed\":true,\"summary\":\"Write one Region inspector parameter (transpose, quantize, loop, gain…).\"},{\"changes_project\":true,\"command\":\"region_move\",\"needs_confirmed\":true,\"summary\":\"Drag a region along the timeline (real, verified mouse gesture).\"},{\"changes_project\":true,\"command\":\"region_resize\",\"needs_confirmed\":true,\"summary\":\"Drag a region border (real, verified mouse gesture).\"},{\"changes_project\":true,\"command\":\"region_menu\",\"needs_confirmed\":true,\"summary\":\"Mute or unmute a region, or open Stem Splitter, from its right-click menu.\"},{\"changes_project\":true,\"command\":\"stem_split\",\"needs_confirmed\":true,\"summary\":\"Split an audio region into stems (vocals, drums, bass, other…).\"},{\"changes_project\":true,\"command\":\"automation_points\",\"needs_confirmed\":true,\"summary\":\"Create automation points at the borders of regions.\"},{\"changes_project\":true,\"command\":\"session_player\",\"needs_confirmed\":true,\"summary\":\"Read or set a Session Player (Drummer, Bass, Keyboard): complexity, intensity, swing, kit pieces.\"},{\"changes_project\":true,\"command\":\"library\",\"needs_confirmed\":true,\"summary\":\"Browse Logic's Library: categories, folders, patches; load a patch by its path.\"},{\"changes_project\":true,\"command\":\"instrument\",\"needs_confirmed\":true,\"summary\":\"Load a Library patch by name on the selected track.\"},{\"changes_project\":true,\"command\":\"patch_save\",\"needs_confirmed\":true,\"summary\":\"Save the sound of one track (instrument, effects, settings) as a Library patch.\"}],\"domain\":\"tracks\",\"title\":\"Tracks and regions\"},{\"commands\":[{\"changes_project\":false,\"command\":\"mixer\",\"needs_confirmed\":false,\"summary\":\"Read the whole mixer at once: level, pan, mute, solo, plug-ins and output of every strip.\"},{\"changes_project\":true,\"command\":\"fader\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip level, in dB.\"},{\"changes_project\":true,\"command\":\"pan\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip pan.\"},{\"changes_project\":true,\"command\":\"mute\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip's mute.\"},{\"changes_project\":true,\"command\":\"solo\",\"needs_confirmed\":true,\"summary\":\"Read or set a channel strip's solo.\"},{\"changes_project\":true,\"command\":\"arm\",\"needs_confirmed\":true,\"summary\":\"Read or set a track's record-enable button.\"},{\"changes_project\":true,\"command\":\"input_monitoring\",\"needs_confirmed\":true,\"summary\":\"Read or set a track's input monitoring button.\"},{\"changes_project\":true,\"command\":\"automation_mode\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's automation mode (Read, Touch, Latch, Write).\"},{\"changes_project\":false,\"command\":\"sends\",\"needs_confirmed\":false,\"summary\":\"List a strip's sends: destination, mode, level in dB.\"},{\"changes_project\":true,\"command\":\"send\",\"needs_confirmed\":true,\"summary\":\"Route a send to a bus (or remove it).\"},{\"changes_project\":true,\"command\":\"send_level\",\"needs_confirmed\":true,\"summary\":\"Set a send level, in dB.\"},{\"changes_project\":true,\"command\":\"output\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's output.\"},{\"changes_project\":true,\"command\":\"input\",\"needs_confirmed\":true,\"summary\":\"Read or set a strip's input (buses only).\"},{\"changes_project\":false,\"command\":\"strip_menu\",\"needs_confirmed\":false,\"summary\":\"Browse a strip's Setting menu (channel strip settings).\"},{\"changes_project\":true,\"command\":\"strip_setting\",\"needs_confirmed\":true,\"summary\":\"Load a channel strip setting (replaces the strip's plug-ins).\"}],\"domain\":\"mixer\",\"title\":\"Mixer and routing\"},{\"commands\":[{\"changes_project\":true,\"command\":\"insert\",\"needs_confirmed\":true,\"summary\":\"Add, replace or remove a plug-in on a strip (Apple or third-party).\"},{\"changes_project\":false,\"command\":\"plugin_list\",\"needs_confirmed\":false,\"summary\":\"List the plug-ins this Mac offers, read live from Logic's plug-in menu (Apple and third-party).\"},{\"changes_project\":true,\"command\":\"eq_band\",\"needs_confirmed\":true,\"summary\":\"Read or set one band of a Channel EQ in Hz, dB and Q.\"},{\"changes_project\":false,\"command\":\"open\",\"needs_confirmed\":false,\"summary\":\"Open a plug-in window.\"},{\"changes_project\":false,\"command\":\"close\",\"needs_confirmed\":false,\"summary\":\"Close a plug-in window.\"},{\"changes_project\":false,\"command\":\"view\",\"needs_confirmed\":false,\"summary\":\"Switch a plug-in window between its editor and the generic Controls view.\"},{\"changes_project\":false,\"command\":\"params\",\"needs_confirmed\":false,\"summary\":\"List every parameter of a plug-in, with its value and range.\"},{\"changes_project\":true,\"command\":\"set\",\"needs_confirmed\":true,\"summary\":\"Write one plug-in parameter and read it back.\"},{\"changes_project\":false,\"command\":\"options\",\"needs_confirmed\":false,\"summary\":\"List the choices of a pop-up or radio parameter.\"},{\"changes_project\":false,\"command\":\"preset_menu\",\"needs_confirmed\":false,\"summary\":\"Browse a plug-in's preset menu.\"},{\"changes_project\":true,\"command\":\"preset\",\"needs_confirmed\":true,\"summary\":\"Load a plug-in preset.\"},{\"changes_project\":true,\"command\":\"preset_save\",\"needs_confirmed\":true,\"summary\":\"Save a plug-in's current settings as a preset.\"},{\"changes_project\":true,\"command\":\"sidechain\",\"needs_confirmed\":true,\"summary\":\"Read or set a plug-in's side chain source.\"}],\"domain\":\"plugins\",\"title\":\"Plug-ins\"},{\"commands\":[{\"changes_project\":true,\"command\":\"midi\",\"needs_confirmed\":true,\"summary\":\"Play live MIDI into Logic through a virtual port: notes, chords, controllers, program change, pitch bend, sequences, MMC.\"},{\"changes_project\":true,\"command\":\"import_audio\",\"needs_confirmed\":true,\"summary\":\"Add an audio file to the arrangement, at the playhead on the selected track.\"},{\"changes_project\":true,\"command\":\"import_midi\",\"needs_confirmed\":true,\"summary\":\"Import an existing MIDI file as new tracks and regions.\"},{\"changes_project\":true,\"command\":\"export_midi\",\"needs_confirmed\":true,\"summary\":\"Write ONE MIDI region of the project to a .mid file.\"},{\"changes_project\":true,\"command\":\"sequence\",\"needs_confirmed\":true,\"summary\":\"Write notes as a MIDI region on a new track.\"},{\"changes_project\":true,\"command\":\"bounce\",\"needs_confirmed\":true,\"summary\":\"Bounce the project or a section to a file (WAV, AIFF, MP3, M4A).\"},{\"changes_project\":false,\"command\":\"audio_analyze\",\"needs_confirmed\":false,\"summary\":\"Measure an audio file: duration, peak, RMS, loudness (LUFS), silence, spectrum, EQ suggestions.\"},{\"changes_project\":true,\"command\":\"export_tracks\",\"needs_confirmed\":true,\"summary\":\"Export every track as its own audio file.\"}],\"domain\":\"files\",\"title\":\"Import, bounce, export\"},{\"commands\":[{\"changes_project\":false,\"command\":\"find\",\"needs_confirmed\":false,\"summary\":\"Search Logic's 10,636 commands: where each one is and its shortcut.\"},{\"changes_project\":false,\"command\":\"menu_list\",\"needs_confirmed\":false,\"summary\":\"List the menu bar, or one menu or submenu.\"},{\"changes_project\":true,\"command\":\"menu\",\"needs_confirmed\":true,\"summary\":\"Press any menu-bar item by its path.\"},{\"changes_project\":true,\"command\":\"local_menu\",\"needs_confirmed\":true,\"summary\":\"List or press the local menu bar of an area or editor (Edit, Functions, View…).\"},{\"changes_project\":true,\"command\":\"context_menu\",\"needs_confirmed\":true,\"summary\":\"List or press a right-click menu (region, track, lane, strip, control-bar button).\"},{\"changes_project\":true,\"command\":\"dialog\",\"needs_confirmed\":true,\"summary\":\"Read, fill or answer the Logic dialog, sheet or alert that is open.\"},{\"changes_project\":true,\"command\":\"key_command\",\"needs_confirmed\":true,\"summary\":\"Send the shortcut of a Logic key command (last resort).\"},{\"changes_project\":true,\"command\":\"undo\",\"needs_confirmed\":true,\"summary\":\"Tell what Undo would undo, or undo.\"},{\"changes_project\":true,\"command\":\"redo\",\"needs_confirmed\":true,\"summary\":\"Tell what Redo would redo, or redo.\"},{\"changes_project\":true,\"command\":\"mouse\",\"needs_confirmed\":true,\"summary\":\"A real mouse gesture on a named element, checked before it acts.\"}],\"domain\":\"menus\",\"title\":\"Any menu, dialog, key command, gesture\"}],\"rules\":[\"call logic {command: 'name', params: {…}}; help {command: 'name'} gives the parameters\",\"verified: true means Logic showed the expected state after the action\",\"commands marked needs_confirmed take confirmed: true (a real JSON true) for anything that changes the project; their plain reads stay free\",\"what stays free: reading, transport, playhead, panels, control-bar switches, selection, plug-in windows\",\"a Logic dialog is never answered automatically: read it with dialog {}, then press a named button\",\"indexes are 0-based: track 0 is the first track, slot 0 the top insert slot\",\"start with health {}, then project {} and tracks {}\",\"help {topic: 'recipes'} gives the usual order of calls for common jobs\"],\"success\":true,\"tool\":\"logic\",\"verified\":true}",
+     "uri": "logic://commands"
+    }
+   ]
+  },
+  "logic://recipes": {
+   "contents": [
+    {
+     "mimeType": "application/json",
+     "text": "{\"command\":\"help\",\"count\":12,\"note\":\"a recipe changes nothing: it is the order of calls for a common job. help {topic: 'recipes', recipe: '<id>'} gives its steps\",\"recipes\":[{\"id\":\"first_look\",\"title\":\"First look at a session\",\"when\":\"at the start of every session, before touching anything\"},{\"id\":\"audit_and_tidy\",\"title\":\"Audit the project, then tidy it\",\"when\":\"before a bounce, an export, or handing the project to someone\"},{\"id\":\"midi_sketch\",\"title\":\"Sketch a MIDI idea\",\"when\":\"to put notes on a new software instrument track\"},{\"id\":\"marker_plan\",\"title\":\"Lay out the song with markers\",\"when\":\"to name the sections (intro, verse, drop…) so that 'go to the drop' works\"},{\"id\":\"gain_staging\",\"title\":\"Prepare gain staging\",\"when\":\"before mixing: every fader at a known level, no clipping, headroom on the output\"},{\"id\":\"session_plan\",\"title\":\"Build a session skeleton\",\"when\":\"to start a track: tempo, tracks, markers, a drummer\"},{\"id\":\"plugin_chain\",\"title\":\"Plan and build a plug-in chain\",\"when\":\"to put an EQ, a compressor… on a strip in a chosen order\"},{\"id\":\"insert_and_match_gain\",\"title\":\"Insert a plug-in and check the level did not jump\",\"when\":\"to compare with and without a plug-in at equal loudness\"},{\"id\":\"bounce_ready\",\"title\":\"Bounce, and check what was written\",\"when\":\"to render the song or a section to a file\"},{\"id\":\"export_stems\",\"title\":\"Export every track as a file\",\"when\":\"to hand the tracks to a mixer, or to archive\"},{\"id\":\"record_take\",\"title\":\"Record a take\",\"when\":\"to record audio or MIDI on one track\"},{\"id\":\"undo_safely\",\"title\":\"Undo one step, knowing which\",\"when\":\"after a gesture that should be taken back\"}],\"success\":true,\"tool\":\"logic\",\"topic\":\"recipes\",\"verified\":true}",
+     "uri": "logic://recipes"
+    }
+   ]
+  }
+ },
+ "tools": [
+  {
+   "description": "Nucleus Blast · full-stack control of Logic Pro on this Mac, through macOS Accessibility. Call logic {command, params}. Rules: every command reads its result back and answers verified: true only when Logic showed the expected state; anything that changes the project needs confirmed: true in params (reading, transport, panels and selection are free); a Logic dialog is never answered on its own (its text is returned: read it, then use dialog); indexes are 0-based (in mixer and plug-in commands `track` is the mixer strip, 0 = leftmost; `slot` 0 = top insert; in track commands `index` is the position in the track list); most commands leave Logic in the background, a few bring it to the front for a moment, and the app you were using is always put back in front. It does not compose. For the parameters of a command call help {command: 'name'}; help {} gives one line per command. Commands · Start here: help, batch, trace, support, health, project, app, project_audit, project_cleanup, tracks, track_select, track_stack, template · Transport, time and view: transport, record, control_bar, goto, cycle, tempo, tempo_event, marker, zoom, panel · Tracks and regions: new_tracks, track_delete, track_rename, track_duplicate, edit, track_sort, select, region_get, region_set, region_move, region_resize, region_menu, stem_split, automation_points, session_player, library, instrument, patch_save · Mixer and routing: mixer, fader, pan, mute, solo, arm, input_monitoring, automation_mode, sends, send, send_level, output, input, strip_menu, strip_setting · Plug-ins: insert, plugin_list, eq_band, open, close, view, params, set, options, preset_menu, preset, preset_save, sidechain · Import, bounce, export: midi, import_audio, import_midi, export_midi, sequence, bounce, audio_analyze, export_tracks · Any menu, dialog, key command, gesture: find, menu_list, menu, local_menu, context_menu, dialog, key_command, undo, redo, mouse.",
+   "inputSchema": {
+    "properties": {
+     "command": {
+      "description": "One of: help | batch | trace | support | health | project | app | project_audit | project_cleanup | tracks | track_select | track_stack | transport | record | control_bar | goto | cycle | tempo | tempo_event | marker | zoom | panel | new_tracks | track_delete | track_rename | track_duplicate | edit | track_sort | select | region_get | region_set | region_move | region_resize | region_menu | stem_split | automation_points | session_player | library | instrument | patch_save | mixer | fader | pan | mute | solo | arm | input_monitoring | automation_mode | sends | send | send_level | output | input | strip_menu | strip_setting | insert | plugin_list | eq_band | open | close | view | params | set | options | preset_menu | preset | preset_save | sidechain | midi | import_audio | import_midi | export_midi | template | sequence | bounce | audio_analyze | export_tracks | find | menu_list | menu | local_menu | context_menu | dialog | key_command | undo | redo | mouse",
+      "type": "string"
+     },
+     "params": {
+      "description": "Command-specific parameters",
+      "type": "object"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "type": "object"
+   },
+   "name": "logic"
+  }
+ ]
+}

@@ -114,6 +114,7 @@ Sources/NucleusBlastKit/
                               Gestures, Plugins, Inventory, Routing, ImportAudio, Production, Midi, Library, Analysis
 Tests/NucleusBlastKitTests/   unit tests of the pure parts
 Tools/check.py                read-only live check
+Tools/glama_preview.py        schema preview for Linux hosts (help only, controls nothing)
 Resources/Templates/          the templates that install.sh copies
 Resources/menus-index.json    the inventory of Logic's menus and key commands that `find` searches
 install.sh                    build, then copy Resources/ into the data folder
@@ -131,6 +132,8 @@ The tool description, `help` and the dispatch all come from that entry.
 - Some Logic menu items do nothing when pressed through Accessibility (seen: Track > Sort Tracks by > Track Name on
   Logic 12.3.1); the reply says so instead of claiming success.
 - It has run on one Mac. Expect surprises elsewhere, and please report them.
+- The build listed on Glama runs on Linux, so it is a schema preview (`Tools/glama_preview.py`): it shows the tool
+  and answers `help`, and it controls nothing. Driving Logic needs a Mac.
 
 ## Listings
 
