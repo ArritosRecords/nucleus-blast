@@ -132,6 +132,12 @@ The tool description, `help` and the dispatch all come from that entry.
   Logic 12.3.1); the reply says so instead of claiming success.
 - It has run on one Mac. Expect surprises elsewhere, and please report them.
 
+## Listings
+
+Nucleus Blast is listed in the official MCP Registry as `io.github.ArritosRecords/nucleus-blast`, and on [Glama](https://glama.ai/mcp/servers/ArritosRecords/nucleus-blast), where you can browse its tools and its quality score. Each [release](https://github.com/ArritosRecords/nucleus-blast/releases) also carries a prebuilt bundle (`.mcpb`) for MCP clients that open MCPB files.
+
+[![Nucleus Blast MCP server: quality and maintenance score on Glama](https://glama.ai/mcp/servers/ArritosRecords/nucleus-blast/badges/score.svg)](https://glama.ai/mcp/servers/ArritosRecords/nucleus-blast)
+
 ## License
 
 MIT. See `LICENSE`.
