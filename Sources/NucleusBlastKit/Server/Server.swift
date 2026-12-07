@@ -8,7 +8,7 @@ import MCP
 public enum NucleusBlast {
     static let name = "nucleus-blast"
     static let title = "Nucleus Blast · Logic Pro + Suno MCP"
-    static let version = "0.2.1"
+    static let version = "0.2.2"
 
     static let instructions = """
         Nucleus Blast drives Logic Pro on this Mac through macOS Accessibility. One tool, `logic`, takes a `command` and its \

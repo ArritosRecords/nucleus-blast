@@ -47,6 +47,22 @@ enum StemSet {
 
     /// Le nom de piste de chaque fichier, dans l'ordre donné : sans l'extension, sans la numérotation du jeu, et sans le début
     /// commun à tous quand il se termine par un séparateur (« Worry - Drums », « Worry - Bass » → « Drums », « Bass »).
+
+    /// Un stem est-il déjà dans le projet ? Oui quand une région porte exactement le nom du fichier (sans son extension),
+    /// quelle que soit sa piste : le nom de piste prévu change quand le dossier change entre deux appels (un seul fichier
+    /// « Titre - Drums », puis douze fichiers dont le préfixe commun « Titre - » est retiré), et l'utilisateur peut avoir
+    /// renommé la piste. Sinon, l'ancienne règle : la piste porte le nom prévu et l'une de ses régions ressemble au fichier.
+    /// `rows` : pour chaque piste, son nom et les noms de ses régions. Trouvé le 07/12/2026 : la batterie importée deux fois.
+    static func isAlreadyIn(file: String, track: String, rows: [(name: String, regions: [String])]) -> Bool {
+        let base = ((file as NSString).lastPathComponent as NSString).deletingPathExtension
+        guard !base.isEmpty else { return false }
+        return rows.contains { row in
+            if row.regions.contains(where: { $0.caseInsensitiveCompare(base) == .orderedSame }) { return true }
+            return row.name == track
+                && row.regions.contains { $0.localizedCaseInsensitiveContains(base) || base.localizedCaseInsensitiveContains($0) }
+        }
+    }
+
     static func trackNames(for files: [String]) -> [String] {
         var names = files.map { (($0 as NSString).lastPathComponent as NSString).deletingPathExtension.trimmingCharacters(in: .whitespaces) }
         if numbering(names) != nil { names = names.map { numbered($0)?.rest ?? $0 } }

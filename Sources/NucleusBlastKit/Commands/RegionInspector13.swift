@@ -178,6 +178,18 @@ extension Nucleus {
                 try? await Task.sleep(for: .milliseconds(400))
                 let after = reread()
                 base["after"] = after
+                // Logic 13 abrège certaines valeurs dans le champ (« Beats » pour « On + Align Bars and Beats », 07/12/2026) :
+                // le menu rouvert dit quelle entrée est cochée, et c'est elle qui fait foi.
+                if canon(after) != canon(option.last ?? ""), after != row.value, !(await keyboardBusy()),
+                   let fresh = regionInspector13(main)?.rows.first(where: { $0.label == row.label })?.control {
+                    press(fresh)
+                    if let reopened = await visibleMenu(near: fresh, app: app),
+                       case let .listed(entries) = await walkOpenMenu(root: reopened, app: app, path: [], origin: origin, confirmed: true, listOnly: true),
+                       let checked = entries.first(where: { ($0["checked"] as? Bool) == true })?["title"] as? String,
+                       canon(checked) == canon(option.last ?? "") {
+                        return await done(ok(base.merging(["checked_in_menu": checked]) { $1 }))
+                    }
+                }
                 return await done(canon(after) == canon(option.last ?? "") ? ok(base)
                     : unverified(base.merging(["hint": after == row.value ? "the menu still shows the previous value" : "the menu reads '\(after)', not '\(option.last ?? "")'"]) { $1 }))
             }

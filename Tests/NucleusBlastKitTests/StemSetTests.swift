@@ -36,6 +36,26 @@ final class StemSetTests: XCTestCase {
         XCTAssertEqual(StemSet.trackNames(for: ["Mix - .wav", "Mix - Bass.wav"]), ["Mix -", "Mix - Bass"])
     }
 
+    func testAStemAlreadyInIsRecognisedWhenTheFolderGrew() {
+        // 07/12/2026 : un premier appel avec un seul fichier nomme la piste comme le fichier ; le dossier reçoit ensuite les
+        // onze autres stems, le préfixe commun est retiré et la piste prévue devient « Drums ». La batterie ne se réimporte pas.
+        let one = ["NB demo Suno 01 - Drums.wav"]
+        XCTAssertEqual(StemSet.trackNames(for: one), ["NB demo Suno 01 - Drums"])
+        let project = [(name: "NB demo Suno 01 - Drums", regions: ["NB demo Suno 01 - Drums"])]
+        XCTAssertTrue(StemSet.isAlreadyIn(file: "/stems/NB demo Suno 01 - Drums.wav", track: "Drums", rows: project))
+        XCTAssertFalse(StemSet.isAlreadyIn(file: "/stems/NB demo Suno 01 - Bass.wav", track: "Bass", rows: project))
+        // Une piste renommée par l'utilisateur garde son stem.
+        XCTAssertTrue(StemSet.isAlreadyIn(file: "Drums.wav", track: "Drums", rows: [(name: "Kit", regions: ["drums"])]))
+        // « Vocals » n'est pas « Backing Vocals » : sans le nom de piste prévu, seule l'égalité exacte compte.
+        let backing = [(name: "Backing Vocals", regions: ["Backing Vocals"])]
+        XCTAssertFalse(StemSet.isAlreadyIn(file: "Vocals.wav", track: "Vocals", rows: backing))
+        XCTAssertTrue(StemSet.isAlreadyIn(file: "Backing Vocals.wav", track: "Backing Vocals", rows: backing))
+        // L'ancienne règle reste : piste au nom prévu, région qui ressemble au fichier (Logic ajoute « _1 », « #01 »).
+        XCTAssertTrue(StemSet.isAlreadyIn(file: "Song - Bass.wav", track: "Bass", rows: [(name: "Bass", regions: ["Song - Bass_1"])]))
+        XCTAssertFalse(StemSet.isAlreadyIn(file: "Song - Bass.wav", track: "Bass", rows: [(name: "Bass", regions: [])]))
+        XCTAssertFalse(StemSet.isAlreadyIn(file: "", track: "", rows: project))
+    }
+
     func testUnnumberedFilesFollowFinderOrder() {
         XCTAssertEqual(StemSet.ordered(["drums 10.wav", "drums 2.wav", "Bass.wav"]), ["Bass.wav", "drums 2.wav", "drums 10.wav"])
     }

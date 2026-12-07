@@ -46,7 +46,8 @@ A song made with Suno becomes a Logic Pro session in one command.
   10 ms of the downbeats Suno detected, even when the song's tempo moves or the music starts a little after the file
   does. Each section becomes a marker at its bar.
 - **And back.** `bounce` renders a section of your project to a file you can hand to Suno for a cover or an extension;
-  what comes back is placed at the bar it came from.
+  what comes back is placed at the bar it came from. Suno can return it a little faster or slower, or with a short
+  lead-in: the recipe compares Suno's analysis with the project before placing anything, and says so when they differ.
 
 Five recipes give the order of calls: `suno_to_logic`, `logic_to_suno_and_back`, `replace_suno_drums`,
 `suno_midi_to_instruments`, `stems_mix`.

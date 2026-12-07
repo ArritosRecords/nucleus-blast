@@ -294,12 +294,9 @@ extension Nucleus {
         let rowsBefore = (before["tracks"] as? [[String: Any]]) ?? []
         let projectHadRegions = !Logic.regions(main).regions.isEmpty
         func regionNames(_ row: [String: Any]) -> [String] { ((row["regions"] as? [[String: Any]]) ?? []).compactMap { $0["name"] as? String } }
+        let rowsForResume = rowsBefore.map { (name: ($0["name"] as? String) ?? "", regions: regionNames($0)) }
         func alreadyIn(_ index: Int) -> Bool {
-            let base = ((plan.files[index] as NSString).lastPathComponent as NSString).deletingPathExtension
-            return rowsBefore.contains { row in
-                (row["name"] as? String) == plan.tracks[index]
-                    && regionNames(row).contains { $0.localizedCaseInsensitiveContains(base) || base.localizedCaseInsensitiveContains($0) }
-            }
+            StemSet.isAlreadyIn(file: plan.files[index], track: plan.tracks[index], rows: rowsForResume)
         }
         let pending = plan.files.indices.filter { !alreadyIn($0) }
 

@@ -1210,9 +1210,32 @@ extension Nucleus {
             for _ in 0..<10 where found.map({ str($0, kAXDescriptionAttribute) }) != name { try? await Task.sleep(for: .milliseconds(100)); found = inspectorStrip() }
             o["inspector"] = "shown for this call, then hidden again"
         }
-        guard let inspector = found else {
+        guard var inspector = found else {
             await restorePanels()
             return fail("inspector_not_shown", "the inspector is hidden: show it with panel {name: 'Inspector', on: true}")
+        }
+        if str(inspector, kAXDescriptionAttribute) != name {
+            // La tranche de l'inspecteur garde l'ancien nom d'une piste qui vient d'être renommée tant que la sélection ne
+            // change pas (07/12/2026 : mute refusé juste après track_rename). La sélection passe par une voisine, revient,
+            // et la tranche est relue ; si le nom ne suit toujours pas, rien n'est pressé.
+            let shownIndexes = Logic.trackHeaders(main).compactMap { Logic.trackIndex(fromLabel: str($0, kAXDescriptionAttribute)) }
+            if let neighbour = [index + 1, index - 1].first(where: { shownIndexes.contains($0) }) {
+                let away = await trackSelectCommand(app: app, main: main, params: ["index": .int(neighbour)])
+                let back = away.isError == true ? away : await trackSelectCommand(app: app, main: main, params: ["index": .int(index)])
+                // Sélection refusée (l'utilisateur tape, 07/12/2026) : c'est cette raison-là qui est rendue, pas « mismatch ».
+                if back.isError == true {
+                    await restorePanels()
+                    return back
+                }
+                for _ in 0..<15 {
+                    try? await Task.sleep(for: .milliseconds(100))
+                    if let again = inspectorStrip(), str(again, kAXDescriptionAttribute) == name {
+                        inspector = again
+                        o["inspector"] = "refreshed by selecting the track again (it showed the name the track had before)"
+                        break
+                    }
+                }
+            }
         }
         guard str(inspector, kAXDescriptionAttribute) == name else {
             let shownName = str(inspector, kAXDescriptionAttribute)
