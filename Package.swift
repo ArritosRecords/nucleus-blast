@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-// Nucleus Blast · Logic Pro MCP. Serveur natif d'Arritos Records.
+// Nucleus Blast · Logic Pro + Suno MCP. Serveur natif d'Arritos Records.
 let package = Package(
     name: "NucleusBlast",
     platforms: [.macOS(.v14)],

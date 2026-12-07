@@ -1,6 +1,7 @@
-# Nucleus Blast · Logic Pro MCP
+# Nucleus Blast · Logic Pro + Suno MCP
 
-Full-stack control of Logic Pro for an AI agent. A native MCP server. Made by Nuclé for Arritos Records.
+Full-stack control of Logic Pro for an AI agent, and a way into Logic for the songs you make with Suno. A native MCP
+server. Made by Nuclé for Arritos Records. Independent project, not affiliated with Suno or Apple.
 
 Website: https://arritos.com/records/nucleus-blast/
 

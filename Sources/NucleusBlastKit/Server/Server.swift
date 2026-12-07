@@ -2,13 +2,13 @@ import AppKit
 import Foundation
 import MCP
 
-// Nucleus Blast · Logic Pro MCP. Serveur natif fait par Nuclé pour Arritos Records.
+// Nucleus Blast · Logic Pro + Suno MCP. Serveur natif fait par Nuclé pour Arritos Records.
 // Il parle le protocole MCP sur l'entrée et la sortie standard, et expose un outil à commandes : `logic`.
 
 public enum NucleusBlast {
     static let name = "nucleus-blast"
-    static let title = "Nucleus Blast · Logic Pro MCP"
-    static let version = "0.2.0"
+    static let title = "Nucleus Blast · Logic Pro + Suno MCP"
+    static let version = "0.2.1"
 
     static let instructions = """
         Nucleus Blast drives Logic Pro on this Mac through macOS Accessibility. One tool, `logic`, takes a `command` and its \

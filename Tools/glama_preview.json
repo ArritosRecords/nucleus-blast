@@ -987,8 +987,8 @@
   "protocolVersion": "2025-06-18",
   "serverInfo": {
    "name": "nucleus-blast",
-   "title": "Nucleus Blast · Logic Pro MCP",
-   "version": "0.2.0"
+   "title": "Nucleus Blast · Logic Pro + Suno MCP",
+   "version": "0.2.1"
   }
  },
  "resources": [
