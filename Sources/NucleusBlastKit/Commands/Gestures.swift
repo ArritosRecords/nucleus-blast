@@ -206,21 +206,41 @@ extension Nucleus {
         return false
     }
 
-    /// Échelle horizontale de la zone Tracks, lue sur une région dont l'aide donne des mesures ENTIÈRES
-    /// (« Region starts at 1 bar  and ends at 9 bars , … »). x de la mesure 1 et pixels par mesure.
+    /// Une position lue dans l'aide d'une région (« 66 bars 2 beats 2 divisions 13 ticks ») en mesures, 1 = début de la mesure 1.
+    /// Mesure à 4 temps supposée pour la fraction : 4 temps, 16 divisions, 3 840 ticks par mesure.
+    static func barPosition(bars: Int, beats: Int?, divisions: Int?, ticks: Int?) -> Double {
+        Double(bars) + Double((beats ?? 1) - 1) / 4 + Double((divisions ?? 1) - 1) / 16 + Double((ticks ?? 1) - 1) / 3840
+    }
+
+    /// Début et fin d'une région d'après son aide : « Region starts at 1 bar  and ends at 66 bars 2 beats 2 divisions 13 ticks , … ».
+    static func regionBounds(help: String) -> (start: Double, end: Double, whole: Bool)? {
+        let place = #"(\d+) bars?(?: (\d+) beats?)?(?: (\d+) divisions?)?(?: (\d+) ticks?)?"#
+        guard let rx = try? NSRegularExpression(pattern: "starts at " + place + #"\s+and ends at "# + place + #"\s*,"#),
+              let m = rx.firstMatch(in: help, range: NSRange(help.startIndex..., in: help)) else { return nil }
+        func int(_ group: Int) -> Int? { Range(m.range(at: group), in: help).flatMap { Int(help[$0]) } }
+        guard let startBars = int(1), let endBars = int(5) else { return nil }
+        let start = barPosition(bars: startBars, beats: int(2), divisions: int(3), ticks: int(4))
+        let end = barPosition(bars: endBars, beats: int(6), divisions: int(7), ticks: int(8))
+        guard end > start else { return nil }
+        return (start, end, (2...4).allSatisfy { int($0) == nil } && (6...8).allSatisfy { int($0) == nil })
+    }
+
+    /// Échelle horizontale de la zone Tracks, lue sur une région : x de la mesure 1 et pixels par mesure. Une région aux bornes
+    /// en mesures ENTIÈRES d'abord (« Region starts at 1 bar  and ends at 9 bars , … » : exact). À défaut, une région aux bornes
+    /// quelconques (06/12/2026 : un projet fait de fichiers audio importés n'a aucune région calée sur des mesures entières, et
+    /// l'échelle restait illisible ; la fraction suppose une mesure à 4 temps).
     static func timelineScale(_ main: AXUIElement) -> (barOneX: CGFloat, perBar: CGFloat)? {
-        guard let rx = try? NSRegularExpression(pattern: #"starts at (\d+) bars?\s+and ends at (\d+) bars?\s*,"#) else { return nil }
+        var fallback: (barOneX: CGFloat, perBar: CGFloat)? = nil
         for r in allRegions(main) {
-            let help = str(r, kAXHelpAttribute)
-            guard let m = rx.firstMatch(in: help, range: NSRange(help.startIndex..., in: help)),
-                  let a = Range(m.range(at: 1), in: help), let b = Range(m.range(at: 2), in: help),
-                  let s = Int(help[a]), let e = Int(help[b]), e > s else { continue }
+            guard let bounds = regionBounds(help: str(r, kAXHelpAttribute)) else { continue }
             let f = frameOf(r)
             guard f.width > 8 else { continue }
-            let perBar = f.width / CGFloat(e - s)
-            return (f.minX - CGFloat(s - 1) * perBar, perBar)
+            let perBar = f.width / CGFloat(bounds.end - bounds.start)
+            let scale = (f.minX - CGFloat(bounds.start - 1) * perBar, perBar)
+            if bounds.whole { return scale }
+            if fallback == nil { fallback = scale }
         }
-        return nil
+        return fallback
     }
 
     static func regionSpan(_ r: AXUIElement) -> String {
@@ -1040,14 +1060,33 @@ extension Nucleus {
 
     static func tempoCommand(main: AXUIElement, params: [String: Value]) async -> CallTool.Result {
         guard let slider = controlBar(main, "Tempo", roles: ["AXSlider"]) else { return fail("control_not_found", "the Tempo display was not found in the control bar") }
-        func value() -> Double { num(slider, kAXValueAttribute) ?? .nan }
+        // Logic rend le tempo en simple précision (108.61689758… pour 108,6169) : on le lit à ses quatre décimales.
+        func value() -> Double { num(slider, kAXValueAttribute).map { ($0 * 10000).rounded() / 10000 } ?? .nan }
         guard !value().isNaN else { return fail("logic_unreadable", "the Tempo display could not be read (Logic busy?): nothing done, try again") }
         var o: [String: Any] = ["tool": toolName, "command": "tempo", "before": value()]
         guard params["bpm"] != nil else { return ok(["tool": toolName, "command": "tempo", "bpm": value()]) }
-        guard let bpm = doubleParamOrNil(params, "bpm"), (5...990).contains(bpm), bpm == bpm.rounded() else {
-            return fail("invalid_params", "bpm must be a whole number from 5 to 990 (Logic also accepts decimal tempos, typed in the tempo display)")
+        guard let asked = doubleParamOrNil(params, "bpm"), (5...990).contains(asked) else {
+            return fail("invalid_params", "bpm must be a number from 5 to 990 (up to 4 decimals, e.g. 123.63)")
         }
+        // Tempo décimal (06/12/2026) : un fichier venu d'ailleurs (un stem, une chanson générée) est rarement à un tempo entier.
+        let bpm = (asked * 10000).rounded() / 10000
         guard isConfirmed(params) else { return fail("confirmation_required", "tempo changes the project tempo: call again with confirmed: true") }
+        // L'afficheur de la barre de contrôle n'accepte que des entiers par l'Accessibilité (mesuré le 06/12/2026 sur Logic 13 :
+        // 123,63 écrit, 123 relu). Un tempo décimal passe par la Tempo List, où chaque décimale a son curseur : c'est
+        // l'événement de la mesure 1, qui EST le tempo du projet. Même chemin quand le tempo COURANT a des décimales : l'afficheur
+        // ne change que la partie entière et les garderait (124 demandé depuis 98,6062 : 123,6062 relu).
+        if bpm != bpm.rounded() || abs(value() - value().rounded()) > 0.00005 {
+            guard let app = Logic.app() else { return fail("logic_not_running", "Logic Pro is not running or not reachable through Accessibility") }
+            let set = await tempoEventCommand(app: app, main: main, params: ["action": .string("set"), "bar": .int(1), "bpm": .double(bpm), "confirmed": .bool(true)])
+            o["after"] = value()
+            o["set_through"] = "Tempo List"
+            if set.isError == true {
+                let r = resultObject(set)
+                return unverified(o.merging(["hint": "the decimal tempo was not confirmed in the Tempo List: " + ((r["hint"] as? String) ?? (r["error"] as? String) ?? "see tempo_event {}")]) { $1 })
+            }
+            if let events = resultObject(set)["after"] as? [[String: Any]], let first = events.first, let read = first["bpm"] as? Double { o["after"] = read }
+            return ok(o)
+        }
         AXUIElementSetAttributeValue(slider, kAXValueAttribute as CFString, NSNumber(value: bpm))
         try? await Task.sleep(for: .milliseconds(250))
         var n = 0

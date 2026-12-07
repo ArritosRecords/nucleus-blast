@@ -1023,8 +1023,11 @@ extension Nucleus {
             if why == noField {
                 // Le focus clavier était peut-être dans le volet du bas : on le masque (il est réaffiché en fin de commande),
                 // la zone Tracks reprend le focus, et on réessaie.
+                // Autre cas (mesuré le 06/12/2026) : c'est la Marker List, ouverte par cette commande pour relire, qui tenait le
+                // clavier. La fenêtre du projet le reprend sans rien masquer, et l'essai est refait de la même façon.
                 let focus = await focusTracksArea(app: app, main: main)
-                if let hidden = focus.hidden { renameBox.hidden = hidden; why = await attempt() }
+                if let hidden = focus.hidden { renameBox.hidden = hidden }
+                if focus.ok || focus.hidden != nil { why = await attempt() }
             }
             if why == noField {
                 guard let ruler = mouseTargets(app: app, main: main, kind: "ruler", name: "").first, let scale = timelineScale(main) else {
@@ -1208,6 +1211,18 @@ extension Nucleus {
 
     // MARK: - tempo_event
 
+    /// Un tempo découpé comme la Tempo List l'affiche : partie entière, puis quatre décimales, un chiffre chacune.
+    static func tempoDigits(_ bpm: Double) -> (whole: Int, decimals: [Int]) {
+        let scaled = Int((bpm * 10000).rounded())
+        let fraction = scaled % 10000
+        return (scaled / 10000, [fraction / 1000, (fraction / 100) % 10, (fraction / 10) % 10, fraction % 10])
+    }
+
+    /// Un tempo écrit court : 123 et non 123.0, 123.63 et non 123.6300.
+    static func tempoText(_ bpm: Double) -> String {
+        bpm == bpm.rounded() ? String(Int(bpm)) : String(format: "%.4f", bpm).replacingOccurrences(of: "0+$", with: "", options: .regularExpression)
+    }
+
     struct TempoInfo { let row: AXUIElement; let position: [Int]; let bpmText: String }
 
     static func tempoEvents(_ window: AXUIElement) -> [TempoInfo] {
@@ -1221,17 +1236,17 @@ extension Nucleus {
     static func tempoEventCommand(app: AXUIElement, main: AXUIElement, params: [String: Value]) async -> CallTool.Result {
         let action = stringParam(params, "action", default: "list").lowercased()
         guard ["list", "create", "set", "move", "delete"].contains(action) else {
-            return fail("invalid_params", "tempo_event action: list (default) | create {bar, bpm} | set {bar, bpm} | move {bar, to_bar} | delete {bar}; bpm = whole number 5..990; bar = the bar where the tempo event starts; all but list need confirmed: true")
+            return fail("invalid_params", "tempo_event action: list (default) | create {bar, bpm} | set {bar, bpm} | move {bar, to_bar} | delete {bar}; bpm = 5..990, up to 4 decimals; bar = the bar where the tempo event starts; all but list need confirmed: true")
         }
         if action != "list", !isConfirmed(params) { return fail("confirmation_required", "tempo_event \(action) changes the project tempo map: call again with confirmed: true") }
-        var bar = 0, bpm = 0, toBar = 0
+        var bar = 0, bpm = 0.0, toBar = 0
         if action != "list" {
             guard let b = intParamOrNil(params, "bar"), (1...9999).contains(b) else { return fail("invalid_params", "bar must be 1..9999") }
             bar = b
         }
         if action == "create" || action == "set" {
-            guard let v = doubleParamOrNil(params, "bpm"), v == v.rounded(), (5...990).contains(v) else { return fail("invalid_params", "bpm must be a whole number from 5 to 990") }
-            bpm = Int(v)
+            guard let v = doubleParamOrNil(params, "bpm"), (5...990).contains(v) else { return fail("invalid_params", "bpm must be a number from 5 to 990 (up to 4 decimals)") }
+            bpm = (v * 10000).rounded() / 10000
         }
         if action == "move" {
             guard let t = intParamOrNil(params, "to_bar"), (1...9999).contains(t), t != bar else { return fail("invalid_params", "to_bar must be 1..9999 and differ from bar") }
@@ -1258,27 +1273,42 @@ extension Nucleus {
         if action == "list" { return await finish(ok(o.merging(["events": listing(), "count": tempoEvents(list).count]) { $1 })) }
         o["before"] = listing()
 
-        /// Curseurs d'une cellule de la ligne de rang `row` : cellule 0 = position, cellule 1 = tempo (curseurs 0 à 2 = partie
-        /// entière, 3 à 6 = les quatre décimales).
+        /// Curseurs d'une cellule de la ligne de rang `row` : cellule 0 = position, cellule 1 = tempo (les premiers = partie
+        /// entière, les quatre derniers = les quatre décimales).
         func sliders(row: Int, cell: Int) -> [AXUIElement] {
             guard let event = tempoEvents(list)[safe: row] else { return [] }
             let cells = children(event.row).filter { str($0, kAXRoleAttribute) == "AXCell" }.filter { c in descendants(c, maxDepth: 2, { str($0, kAXRoleAttribute) == "AXSlider" }).first != nil }
             return cells[safe: cell].map { descendants($0, maxDepth: 2, { str($0, kAXRoleAttribute) == "AXSlider" }) } ?? []
         }
-        /// Tempo ENTIER, décimales remises à zéro (revue du 10/11 : 120,5 ne doit pas passer pour 120), relu en entier.
+        /// Partie entière, puis chacune des quatre décimales, chiffre par chiffre (revue du 10/11 : 120,5 ne doit pas passer pour
+        /// 120 ; 06/12/2026 : tempo décimal accepté, un fichier venu d'ailleurs est rarement à un tempo entier). Relu en entier.
         func setBpm(row: Int) async -> Bool {
-            _ = await stepListValue(target: bpm, limit: 1200) {
-                guard let event = tempoEvents(list)[safe: row], let s = sliders(row: row, cell: 1).first, let v = Int(event.bpmText.split(separator: ".").first ?? "") else { return nil }
-                return (s, v)
+            let digits = tempoDigits(bpm)
+            func reached() -> Bool {
+                guard let now = tempoEvents(list)[safe: row], let value = Double(now.bpmText) else { return false }
+                return abs(value - bpm) < 0.00005
             }
-            for segment in 3...6 {
-                _ = await stepListValue(target: 0, limit: 12, seconds: 10) {
-                    guard let s = sliders(row: row, cell: 1)[safe: segment], let v = Int(str(s, kAXValueAttribute)) else { return nil }
+            // Jusqu'à trois passes : la table est reconstruite après chaque écriture, et quand Logic tarde, un cran passe pour une
+            // butée (mesuré le 06/12/2026 : 124 → 90 arrêté à 103, une décimale restée à 1). Une passe déjà juste ne coûte rien.
+            for pass in 0..<3 {
+                if pass > 0 { try? await Task.sleep(for: .milliseconds(400)) }
+                _ = await stepListValue(target: digits.whole, limit: 1200) {
+                    guard let event = tempoEvents(list)[safe: row], let s = sliders(row: row, cell: 1).first, let v = Int(event.bpmText.split(separator: ".").first ?? "") else { return nil }
                     return (s, v)
                 }
+                // Les quatre décimales sont les QUATRE DERNIERS curseurs de la cellule : la partie entière en compte deux ou trois
+                // selon que le tempo a deux ou trois chiffres (mesuré le 06/12/2026 sur Logic 13 : à 98 BPM, « 3 à 6 » écrivait une
+                // décimale trop loin).
+                for place in 0..<4 {
+                    _ = await stepListValue(target: digits.decimals[place], limit: 12, seconds: 10) {
+                        let all = sliders(row: row, cell: 1)
+                        guard all.count >= 5, let s = all[safe: all.count - 4 + place], let v = Int(str(s, kAXValueAttribute)) else { return nil }
+                        return (s, v)
+                    }
+                }
+                if reached() { return true }
             }
-            guard let now = tempoEvents(list)[safe: row], let value = Double(now.bpmText) else { return false }
-            return abs(value - Double(bpm)) < 0.0005
+            return reached()
         }
 
         switch action {
@@ -1297,12 +1327,12 @@ extension Nucleus {
             guard indexAtBar(bar).count == 1, let row = indexAtBar(bar).first else { return await finish(unverified(o.merging(["after": listing(), "hint": "no new tempo event at bar \(bar) in the Tempo List"]) { $1 })) }
             let good = await setBpm(row: row)
             o["after"] = listing()
-            return await finish(good ? ok(o) : unverified(o.merging(["hint": "the event was created but its tempo did not read back as exactly \(bpm)"]) { $1 }))
+            return await finish(good ? ok(o) : unverified(o.merging(["hint": "the event was created but its tempo did not read back as exactly \(tempoText(bpm))"]) { $1 }))
         case "set":
             guard indexAtBar(bar).count == 1, let row = indexAtBar(bar).first else { return await finish(fail("event_not_found", "\(indexAtBar(bar).count) tempo events start in bar \(bar) (see list)")) }
             let good = await setBpm(row: row)
             o["after"] = listing()
-            return await finish(good ? ok(o) : unverified(o.merging(["hint": "the tempo did not read back as exactly \(bpm)"]) { $1 }))
+            return await finish(good ? ok(o) : unverified(o.merging(["hint": "the tempo did not read back as exactly \(tempoText(bpm))"]) { $1 }))
         case "move":
             guard indexAtBar(bar).count == 1, let row = indexAtBar(bar).first else { return await finish(fail("event_not_found", "\(indexAtBar(bar).count) tempo events start in bar \(bar) (see list)")) }
             guard row != 0 else { return await finish(fail("refused", "the first tempo event is the project tempo: it is not moved")) }
@@ -1877,7 +1907,7 @@ extension Nucleus {
         }
         let total = inName.count + inPlace.count
         let hits = Array((inName + inPlace).prefix(limit))
-        return ok(["tool": toolName, "command": "find", "query": query, "total": total,
+        return ok(["tool": toolName, "command": "find", "query": query, "total": total, "inventory_entries": index.count,
                    "results": hits.map { ["where": $0.place, "path": $0.path, "shortcut": $0.shortcut] },
                    "note": "menu-bar paths go to `menu`, local menus to `local_menu`, right-click menus to `context_menu`; a Key Commands entry with a shortcut can be sent with `key_command`"])
     }

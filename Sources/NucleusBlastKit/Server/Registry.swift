@@ -141,10 +141,10 @@ extension Nucleus {
                     usage: "cycle {} reads on/off and its bars. cycle {on: true | false} | {selection: true} (locators from the selected regions) | {start: 5, end: 13} (drags the cycle edges in the ruler), each with confirmed: true.",
                     run: arrange),
         CommandSpec("tempo", .transport, "Read or set the project tempo.", changes: true,
-                    usage: "tempo {} reads. tempo {bpm: 124, confirmed: true} writes the tempo display without bringing Logic to the front. Whole numbers from 5 to 990.",
+                    usage: "tempo {} reads. tempo {bpm: 124, confirmed: true} writes the tempo display without bringing Logic to the front. From 5 to 990. A decimal tempo (bpm: 123.63, up to 4 decimals) is written digit by digit in the Tempo List, opened and closed for the call, and read back there.",
                     run: arrange),
         CommandSpec("tempo_event", .transport, "List, create, change, move or delete tempo changes along the song.", changes: true,
-                    usage: "tempo_event {} lists. {action: 'create' | 'set', bar, bpm} | {action: 'move', bar, to_bar} | {action: 'delete', bar}, each with confirmed: true. Whole-number tempos. The bar-1 event is the project tempo: use tempo.",
+                    usage: "tempo_event {} lists. {action: 'create' | 'set', bar, bpm} | {action: 'move', bar, to_bar} | {action: 'delete', bar}, each with confirmed: true. bpm from 5 to 990, up to 4 decimals. The bar-1 event is the project tempo: use tempo.",
                     run: production),
         CommandSpec("marker", .transport, "List, create, rename, move, delete markers, or jump to one.", changes: true,
                     usage: "marker {} lists (bar, name). {action: 'create', bar?, name?} | {action: 'create', markers: [{bar: 1, name: 'Intro'}, {bar: 9, name: 'Verse'}]} (several in one call, much faster than one call each) | {action: 'rename', marker | number | bar, to} | {action: 'move', marker, to_bar} | {action: 'delete', marker}, each with confirmed: true. {action: 'goto', marker} is free. Rename writes the name field without any keystroke; Logic comes to the front for a second.",
@@ -181,6 +181,9 @@ extension Nucleus {
         CommandSpec("region_get", .tracks, "Read the Region inspector of the selected (or named) region.",
                     usage: "region_get {region?: 'exact name', index?}. Lists every inspector parameter: Mute, Loop, Quantize, Q-Swing, Transpose, Velocity Offset, and Delay, Gain, fades under 'More'.",
                     run: arrange),
+        CommandSpec("region_notes", .tracks, "Read the notes of a MIDI region: bar, beat, pitch, length, velocity.",
+                    usage: "region_notes {region: 'Pad', index?: 0, limit?: 500}. Lists every note of ONE MIDI region (exact name; index when several regions share it, 0 = highest on screen): bar and beat counted from bar 1 of the project, pitch (60 is C3, as Logic shows it) and its name, length in beats, velocity, and the channel when the region uses several. Also the count, the lowest and highest note, the time signature and the tempo. The notes are read as they play: the region's Transpose and other playback parameters are applied (region_get reads them). Logic exports the region to a temporary MIDI file (File > Export > Selection as MIDI File…), which is read and removed: nothing in the project changes, the region stays selected. Use it before editing a part, or to check what sequence, import_midi or a Session Player wrote. To keep the file, use export_midi.",
+                    run: control),
         CommandSpec("region_set", .tracks, "Write one Region inspector parameter (transpose, quantize, loop, gain…).", changes: true,
                     usage: "region_set {region?, index?, param: 'Transpose' | 'Quantize' | 'Loop' | 'Mute' | 'Q-Swing' | 'Velocity Offset' | 'Delay' | 'Gain' | …, value | on | option, confirmed: true}. Opens 'More' when needed. `option` is the item's exact title ('1/8 Triplet (1/12)', '1/16 Swing B'), or a path 'Submenu > Item' when the menu has submenus; region_set {region, param} without option lists the options. Read back.",
                     run: arrange),
@@ -300,6 +303,9 @@ extension Nucleus {
         CommandSpec("import_audio", .files, "Add an audio file to the arrangement, at the playhead on the selected track.", changes: true,
                     usage: "import_audio {path: absolute file (wav, aif, caf, mp3, m4a, flac), tempo?: 'import' | 'keep', confirmed: true}. No keystroke: the menu and the file panel are driven by Accessibility. The file must be reachable from the panel's sidebar (home, Desktop, Downloads, Documents, Music, Applications, a volume). Position the playhead (goto) and select the track (track_select) first. tempo answers ONLY the 'contains tempo information' dialog ('import' for a new song, 'keep' for a song already set up); any other dialog is returned, never answered. The new region is read back.",
                     run: { _, params in await importAudioCommand(params: params) }),
+        CommandSpec("import_stems", .files, "Turn a set of stems (a .zip, a folder, or files) into a session: one named audio track per stem, all at the same bar, project tempo set, sections as markers.", changes: true,
+                    usage: "import_stems {path: a .zip of stems or a folder of audio files | paths: ['/…/Drums.wav', …], dry_run?: true, confirmed: true}. For the stems of a song made elsewhere (an AI music service, another DAW, a stem splitter). It reads files of this Mac only and contacts nothing: what the song's service knows is passed as is in analysis: {bpm, beats: [{time_s, bar_position}], time_signature, key, sections: [{start_s, label}]} (each of them can also be given at the top level). A .zip is unpacked once into a folder next to it (into: '/another/folder' chooses the place; nothing is overwritten; Logic reads the files from there, so keep the folder). Tracks are named after the files, without the set's numbering ('2 Drums.wav' gives 'Drums') or a common prefix; they are created in the set's order, each file placed at bar (1 by default). Tempo: bpm, else the tempo measured from beats (least squares, decimals kept), else analysis.bpm, else a tempo written in the archive or folder name ('… (123BPM)'); the project takes it when it holds no region yet, or with tempo: 'set' (tempo: 'keep' never changes it). tempo: 'map' writes a tempo map from beats instead, for a song whose tempo moves or that does not start on its first downbeat: as few tempo events as keep every bar line within 10 ms of the song's downbeats (one or two for a steady song); what comes before the first downbeat is absorbed by the first bar; the answer's grid_note says when one tempo is not enough, and the end of each region is checked against the map (length_check). Sections become markers at the nearest bar (markers: false to skip; markers: [{bar | start_s, name}] to give your own); key is reported, not written. A new project's single empty audio track is used for the first stem. Each step is an ordinary command (tempo, tempo_event, new_tracks, goto, import_audio, track_rename, marker), read back; count about 10 s per stem. A stem already in (a track of that name holding its region) is skipped, so if max_seconds (110 by default) is reached the answer lists remaining and the same call finishes the job. dry_run: true shows the whole plan without Logic.",
+                    run: { _, params in await importStemsCommand(params: params) }),
         CommandSpec("import_midi", .files, "Import an existing MIDI file as new tracks and regions.", changes: true,
                     usage: "import_midi {path: absolute .mid file, bar?: 1, confirmed: true}. The file is copied to a transit folder that Logic's panel can reach, imported from there at the given bar, and the copy is removed. Logic's tempo question is declined (the project keeps its tempo). The new region is read back.",
                     run: control),
@@ -315,16 +321,16 @@ extension Nucleus {
         CommandSpec("bounce", .files, "Bounce the project or a section to a file (WAV, AIFF, MP3, M4A).", changes: true,
                     usage: "Defaults: normalize 'On' and add_to_project true (the file is added to the project's audio files); give normalize: 'Off' | 'Overload Protection Only' or add_to_project: false to do otherwise. With add_to_project: true the save panel is driven to the destination folder and Logic writes the file there directly (no move afterwards), so the project's reference stays good. bounce {path: absolute file, format?: 'wave' | 'aiff' | 'mp3' | 'm4a', bit_depth?, sample_rate?, start_bar?, end_bar?, mode?: 'Offline' | 'Realtime', normalize?, tail?, add_to_project?: true, timeout_s?, confirmed: true}. Never overwrites. Default range = the cycle. Offline is silent; Realtime plays out loud. Waits for the file and reports its size and the settings Logic showed.",
                     run: production),
-        CommandSpec("audio_analyze", .files, "Measure an audio file: duration, peak, RMS, loudness (LUFS), silence, spectrum, EQ suggestions.",
-                    usage: "audio_analyze {path} is read-only and needs no Logic: format, sample rate, channels, duration, peak and RMS per channel, crest, integrated loudness (LUFS, ITU-R BS.1770), clipped samples, silence at both ends, silence ratio. spectrum: true adds the energy per band (sub … air), the spectral centroid, resonances and the strongest frequencies, plus a coarse character guess. eq: true adds cuts to try (frequency, gain, Q, confidence) to apply with eq_band. Checks, each reported as passed or not (a failed check makes the call fail): min_duration_s, expected_duration_s (± max_duration_drift_s, default 0.5), min_file_size_bytes, max_peak_db, max_silence_ratio (blocks under near_silence_db, default -60), expected_sample_rate, expected_channels, min_lufs, max_lufs, no_clipping: true. within: '/folder' refuses a file outside it; max_seconds (default 900) bounds what is read. Use it after bounce or export_tracks to check what was written.",
+        CommandSpec("audio_analyze", .files, "Measure an audio file: duration, peak, RMS, loudness (LUFS), silence, spectrum, EQ suggestions; compare it with a reference file.",
+                    usage: "audio_analyze {path} is read-only and needs no Logic: format, sample rate, channels, duration, peak and RMS per channel, crest, integrated loudness (LUFS, ITU-R BS.1770), clipped samples, silence at both ends, silence ratio. spectrum: true adds the energy per band (sub … air), the spectral centroid, resonances and the strongest frequencies, plus a coarse character guess. eq: true adds cuts to try (frequency, gain, Q, confidence) to apply with eq_band. reference: '/other file' compares the two files: the levels and the band balance of each, their difference (this file minus the reference), and the broad moves that would bring this file closer to the reference. Checks, each reported as passed or not (a failed check makes the call fail): min_duration_s, expected_duration_s (± max_duration_drift_s, default 0.5), min_file_size_bytes, max_peak_db, max_silence_ratio (blocks under near_silence_db, default -60), expected_sample_rate, expected_channels, min_lufs, max_lufs, no_clipping: true. within: '/folder' refuses a file outside it; max_seconds (default 900) bounds what is read. Use it after bounce or export_tracks to check what was written.",
                     run: { await analysisCommand(command: $0, params: $1) }),
         CommandSpec("export_tracks", .files, "Export every track as its own audio file.", changes: true,
                     usage: "export_tracks {folder: absolute destination folder, file_type?: 'WAVE' | 'AIFF', bit_depth?, range?, normalize?, bypass_effects?, automation?, tail?, timeout_s?, confirmed: true}. One file per track that has content, named after the track. Never overwrites. Two tracks with the same name give one file: rename them first. export_tracks {folder, dry_run: true} changes nothing and needs no confirmation: it lists the tracks with the file each would give, the files of the same name already in the folder, and what would spoil the export (solo, mute, empty tracks, shared names, an open dialog).",
                     run: production),
 
         // MARK: Any menu, dialog, key command, gesture
-        CommandSpec("find", .menus, "Search Logic's 10,636 commands: where each one is and its shortcut.",
-                    usage: "find {query: 'bounce in place', kind?: 'menu' | 'key_command', limit?}. Read-only. Tells which of menu, local_menu, context_menu or key_command reaches the command.",
+        CommandSpec("find", .menus, "Search an inventory of over 10,000 Logic menu items and key commands: where each one is and its shortcut.",
+                    usage: "find {query: 'bounce in place', kind?: 'menu' | 'key_command', limit?}. Read-only. Tells which of menu, local_menu, context_menu or key_command reaches the command, and how many entries the inventory installed on this Mac holds (inventory_entries).",
                     run: production),
         CommandSpec("menu_list", .menus, "List the menu bar, or one menu or submenu.",
                     usage: "menu_list {path?: 'File > Export'}. Each entry: title, shortcut, enabled, checked, submenu. Read-only. An item can read disabled until its menu has been opened once.",
@@ -448,10 +454,10 @@ extension Nucleus {
         "mixer": ["panel"], "editor": ["panel"], "library": ["panel", "instrument"], "inspector": ["panel"],
         "metronome": ["control_bar"], "click": ["control_bar"], "count_in": ["control_bar"], "countin": ["control_bar"],
         "rename": ["track_rename", "marker"], "duplicate": ["track_duplicate"], "delete": ["track_delete"],
-        "export": ["export_tracks", "bounce"], "render": ["bounce"], "mixdown": ["bounce"], "stems": ["stem_split", "export_tracks"],
+        "export": ["export_tracks", "bounce"], "render": ["bounce"], "mixdown": ["bounce"], "stems": ["import_stems", "stem_split", "export_tracks"], "stem": ["import_stems", "stem_split"], "suno": ["import_stems"], "zip": ["import_stems"], "import": ["import_audio", "import_stems", "import_midi"],
         "save": ["preset_save", "menu"], "load": ["preset", "strip_setting", "instrument"], "patch": ["instrument", "patch_save"],
         "plugin": ["insert", "params"], "plugins": ["insert", "params"], "effect": ["insert"], "eq": ["insert", "params"],
-        "bus": ["send", "output"], "routing": ["sends", "output", "input"], "midi": ["sequence"], "notes": ["sequence"],
+        "bus": ["send", "output"], "routing": ["sends", "output", "input"], "midi": ["sequence", "region_notes"], "notes": ["region_notes", "sequence"],
         "loop": ["cycle", "region_set"], "bpm": ["tempo"], "position": ["goto"], "playhead": ["goto"], "locate": ["goto"],
         "search": ["find"], "shortcut": ["key_command", "find"], "click_at": ["mouse"], "drag": ["mouse", "region_move"],
         "status": ["health", "project"], "info": ["project"], "list": ["tracks", "help"], "commands": ["help"],
@@ -503,10 +509,12 @@ extension Nucleus {
         if ["recipes", "recipe", "workflows"].contains(wantedDomain) || params["recipe"] != nil {
             return recipesReport(id: stringParam(params, "recipe", "id"))
         }
+        // Le compte des opérations et sa règle : help {topic: 'operations'}.
+        if wantedDomain == "operations" { return operationsReport() }
         func row(_ spec: CommandSpec, full: Bool) -> [String: Any] {
             var o: [String: Any] = ["command": spec.name, "summary": spec.summary, "changes_project": spec.changes,
                                     "needs_confirmed": spec.needsConfirmation]
-            if full { o["usage"] = spec.usage }
+            if full { o["usage"] = spec.usage; o["operations"] = operations[spec.name] ?? [] }
             return o
         }
         if !wantedCommand.isEmpty {
@@ -528,7 +536,7 @@ extension Nucleus {
             ["domain": domain.rawValue, "title": domain.title, "commands": registry.filter { $0.domain == domain }.map { row($0, full: false) }]
         }
         return ok([
-            "tool": toolName, "command": "help", "count": registry.count, "domains": domains,
+            "tool": toolName, "command": "help", "count": registry.count, "operations": operationCount, "domains": domains,
             "rules": [
                 "call \(toolName) {command: 'name', params: {…}}; help {command: 'name'} gives the parameters",
                 "verified: true means Logic showed the expected state after the action",
@@ -538,6 +546,7 @@ extension Nucleus {
                 "indexes are 0-based: track 0 is the first track, slot 0 the top insert slot",
                 "start with health {}, then project {} and tracks {}",
                 "help {topic: 'recipes'} gives the usual order of calls for common jobs",
+                "help {topic: 'operations'} lists what each command can do, one name per operation, and how they are counted",
             ],
         ])
     }

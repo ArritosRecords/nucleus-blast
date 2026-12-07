@@ -59,6 +59,77 @@ final class AnalysisTests: XCTestCase {
         XCTAssertLessThan(AudioMeasure.centroid(spectrum, sampleRate: rate), 3000)
     }
 
+    /// Écrit un fichier WAV mono de 16 bits ; il n'est complet qu'une fois l'écrivain libéré, d'où la fonction à part.
+    func writeWav(_ samples: [Float], to url: URL) throws {
+        let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)!
+        let file = try AVAudioFile(forWriting: url, settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: rate,
+                                                                AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16])
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count))!
+        buffer.frameLength = AVAudioFrameCount(samples.count)
+        for i in 0..<samples.count { buffer.floatChannelData![0][i] = samples[i] }
+        try file.write(from: buffer)
+    }
+
+    func testAudioAnalyzeComparesAFileWithAReference() async throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("nucleus-compare-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        // Le même bruit deux fois : brut (brillant) et filtré (sombre, et plus faible).
+        var random = Seeded(state: 11)
+        let white: [Float] = (0..<Int(rate * 3)).map { _ in Float(0.25 * random.next()) }
+        var previous = 0.0
+        let dark: [Float] = white.map { x in previous = 0.9 * previous + 0.1 * Double(x); return Float(previous) }
+        let bright = folder.appendingPathComponent("bright.wav"), dull = folder.appendingPathComponent("dull.wav")
+        try writeWav(white, to: bright)
+        try writeWav(dark, to: dull)
+
+        func decoded(_ r: CallTool.Result) -> [String: Any] {
+            guard case .text(let t, _, _)? = r.content.first else { return [:] }
+            return (try? JSONSerialization.jsonObject(with: Data(t.utf8)) as? [String: Any]) ?? [:]
+        }
+        func analyze(_ params: [String: Value]) async -> (result: CallTool.Result, object: [String: Any]) {
+            let r = await Nucleus.handle(arguments: ["command": .string("audio_analyze"), "params": .object(params)])
+            return (r, decoded(r))
+        }
+        let compared = await analyze(["path": .string(bright.path), "reference": .string(dull.path)])
+        XCTAssertNotEqual(compared.result.isError, true)
+        let difference = compared.object["difference"] as? [String: Any] ?? [:]
+        let rows = difference["bands"] as? [[String: Any]] ?? []
+        XCTAssertEqual(rows.count, 7)
+        func band(_ prefix: String, in list: [[String: Any]]) -> [String: Any]? { list.first { ($0["band"] as? String ?? "").hasPrefix(prefix) } }
+        // Le fichier brut a plus d'aigus et moins de graves que sa version filtrée, et il est plus fort.
+        XCTAssertGreaterThan(band("air", in: rows)?["difference_db"] as? Double ?? 0, 2)
+        XCTAssertLessThan(band("bass", in: rows)?["difference_db"] as? Double ?? 0, -2)
+        XCTAssertGreaterThan(difference["rms_db"] as? Double ?? 0, 3)
+        XCTAssertGreaterThan(difference["spectral_centroid_hz"] as? Double ?? 0, 1000)
+        XCTAssertEqual((compared.object["reference"] as? [String: Any])?["path"] as? String, Nucleus.canonicalPath(dull.path))
+        // Pour aller vers la référence : moins d'aigus, plus de graves, jamais au-delà de 6 dB.
+        let moves = compared.object["toward_reference"] as? [[String: Any]] ?? []
+        XCTAssertLessThan(band("air", in: moves)?["gain_db"] as? Double ?? 0, 0)
+        XCTAssertGreaterThan(band("bass", in: moves)?["gain_db"] as? Double ?? 0, 0)
+        XCTAssertTrue(moves.allSatisfy { abs($0["gain_db"] as? Double ?? 99) <= 6 })
+        // Dans l'autre sens, les signes s'inversent.
+        let reversed = await analyze(["path": .string(dull.path), "reference": .string(bright.path)])
+        let back = (reversed.object["difference"] as? [String: Any])?["bands"] as? [[String: Any]] ?? []
+        XCTAssertLessThan(band("air", in: back)?["difference_db"] as? Double ?? 0, -2)
+        // Un fichier comparé à sa copie : aucune bande à bouger.
+        let twin = folder.appendingPathComponent("twin.wav")
+        try FileManager.default.copyItem(at: bright, to: twin)
+        let same = await analyze(["path": .string(bright.path), "reference": .string(twin.path)])
+        XCTAssertEqual((same.object["toward_reference"] as? [[String: Any]])?.count, 0)
+        XCTAssertEqual((same.object["difference"] as? [String: Any])?["rms_db"] as? Double ?? 9, 0, accuracy: 0.05)
+        // Refus : référence absente, référence = le fichier lui-même, référence hors du dossier permis.
+        let absent = await analyze(["path": .string(bright.path), "reference": .string(dull.path + ".absent")])
+        XCTAssertEqual(absent.object["error"] as? String, "file_not_found")
+        let itself = await analyze(["path": .string(bright.path), "reference": .string(bright.path)])
+        XCTAssertEqual(itself.object["error"] as? String, "invalid_params")
+        let outside = folder.deletingLastPathComponent().appendingPathComponent("nucleus-outside-\(UUID().uuidString).wav")
+        try writeWav(dark, to: outside)
+        defer { try? FileManager.default.removeItem(at: outside) }
+        let refused = await analyze(["path": .string(bright.path), "reference": .string(outside.path), "within": .string(folder.path)])
+        XCTAssertEqual(refused.object["error"] as? String, "outside_folder")
+    }
+
     func testAudioAnalyzeReadsAFileAndReportsFailedChecks() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("nucleus-test-\(UUID().uuidString).wav")
         defer { try? FileManager.default.removeItem(at: url) }

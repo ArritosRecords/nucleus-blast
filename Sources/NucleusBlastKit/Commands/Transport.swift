@@ -32,6 +32,7 @@ extension Nucleus {
         case "control_bar": return await controlBarCommand(main: main, params: params)
         case "import_midi": return await importMidiCommand(app: app, main: main, params: params)
         case "export_midi": return await exportMidiCommand(app: app, main: main, params: params)
+        case "region_notes": return await regionNotesCommand(app: app, main: main, params: params)
         case "mixer": return mixerOverviewCommand(main: main)
         case "record": return await recordCommand(app: app, main: main, params: params)
         case "goto": return await gotoCommand(main: main, params: params)

@@ -146,15 +146,20 @@ extension Nucleus {
             return fail("selection_not_confirmed", "the file was not shown as selected with an enabled Open/Import button within 7 s "
                 + "(panel closed, nothing imported)")
         }
+        // Un gros fichier, ou un fichier que Logic convertit à la fréquence du projet, garde la fenêtre ouverte bien plus de 6 s
+        // (mesuré le 06/12/2026 : un WAV 48 kHz de 24 Mo sur un disque externe ; la fenêtre était refermée par Cancel et la
+        // commande disait « échec » alors que la région arrivait). On attend jusqu'à 60 s, et dès qu'une alerte de Logic se
+        // montre on la rend.
         var panelClosed = false
         var tempoAnswer: String?
-        for _ in 0..<40 {
+        for tick in 0..<400 {
             try? await Task.sleep(for: .milliseconds(150))
             if tempoAnswer == nil, !tempoChoice.isEmpty, let answered = answerTempoDialog(app, choice: tempoChoice) {
                 tempoAnswer = answered
                 continue
             }
             if filePanel(app) == nil { panelClosed = true; break }
+            if tick >= 40, tick % 7 == 0, alertReport(app, stage: "after_import_button") != nil { break }
         }
         guard panelClosed else {
             if let report = alertReport(app, stage: "after_import_button", extra: ["import_button": committedTitle, "path": path]) {

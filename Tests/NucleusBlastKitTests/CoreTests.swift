@@ -636,4 +636,70 @@ final class UnknownParamsTests: XCTestCase {
         XCTAssertEqual(Nucleus.unknownParams(["start_bar": 1, "end_bar": 9, "on": true], usage: usage), ["end_bar", "start_bar"])
         XCTAssertEqual(Nucleus.unknownParams([:], usage: usage), [])
     }
+
+    // MARK: - Lecture des notes d'un fichier MIDI
+
+    func testNotesAreReadBackFromAMidiFileWithTheirBars() throws {
+        // Quatre notes écrites à partir de la mesure 5, à 3 temps par mesure : relues à leur place.
+        let events: [SMFWriter.NoteEvent] = [
+            .init(pitch: 60, offsetTicks: 0, durationTicks: 480, velocity: 100, channel: 0),
+            .init(pitch: 64, offsetTicks: 480, durationTicks: 240, velocity: 90, channel: 0),
+            .init(pitch: 67, offsetTicks: 480, durationTicks: 960, velocity: 80, channel: 0),
+            .init(pitch: 48, offsetTicks: 1440, durationTicks: 120, velocity: 70, channel: 1),
+        ]
+        let data = try SMFWriter.generate(events: events, bar: 5, tempo: 96.5, timeSignature: (3, 4))
+        let content = try XCTUnwrap(Nucleus.midiFileContent(data))
+        XCTAssertEqual(content.division, 480)
+        XCTAssertEqual(content.numerator, 3)
+        XCTAssertEqual(content.denominator, 4)
+        XCTAssertEqual(content.bpm ?? 0, 96.5, accuracy: 0.001)
+        XCTAssertEqual(content.notes.map(\.pitch), [60, 64, 67, 48])
+        XCTAssertEqual(content.notes.map(\.lengthTicks), [480, 240, 960, 120])
+        XCTAssertEqual(content.notes.map(\.velocity), [100, 90, 80, 70])
+        XCTAssertEqual(content.notes.map(\.channel), [1, 1, 1, 2])
+        XCTAssertEqual(content.notes.first?.tick, 4 * 3 * 480)
+        // Le même décompte que le résumé qui servait déjà à export_midi.
+        XCTAssertEqual(Nucleus.midiFileSummary(data)?.notes, content.notes.count)
+
+        let report = Nucleus.notesReport(content, limit: 3)
+        XCTAssertEqual(report["count"] as? Int, 4)
+        XCTAssertEqual(report["returned"] as? Int, 3)
+        XCTAssertEqual(report["truncated"] as? Bool, true)
+        XCTAssertEqual(report["time_signature"] as? String, "3/4")
+        XCTAssertEqual(report["first_bar"] as? Int, 5)
+        XCTAssertEqual(report["channels"] as? [Int], [1, 2])
+        XCTAssertEqual(report["columns"] as? [String], ["bar", "beat", "pitch", "name", "length_beats", "velocity", "channel"])
+        let rows = try XCTUnwrap(report["notes"] as? [[Any]])
+        XCTAssertEqual(rows[0][0] as? Int, 5)
+        XCTAssertEqual(rows[0][1] as? Double, 1)
+        XCTAssertEqual(rows[0][3] as? String, "C3")
+        XCTAssertEqual(rows[1][1] as? Double, 2)
+        XCTAssertEqual(rows[1][4] as? Double, 0.5)
+        XCTAssertEqual(rows[2][4] as? Double, 2)
+        // La quatrième note commence au premier temps de la mesure 6 (3 temps par mesure).
+        let all = try XCTUnwrap(Nucleus.notesReport(content, limit: 10)["notes"] as? [[Any]])
+        XCTAssertEqual(all[3][0] as? Int, 6)
+        XCTAssertEqual(all[3][1] as? Double, 1)
+        XCTAssertEqual((Nucleus.notesReport(content, limit: 10)["lowest"] as? [String: Any])?["name"] as? String, "C2")
+    }
+
+    func testAMidiFileThatCannotBeReadGivesNoNotes() throws {
+        let data = try SMFWriter.generate(events: [.init(pitch: 60, offsetTicks: 0, durationTicks: 480, velocity: 100, channel: 0)],
+                                          bar: 1, tempo: 120, timeSignature: (4, 4))
+        XCTAssertNil(Nucleus.midiFileContent(Data("not a midi file".utf8)))
+        XCTAssertNil(Nucleus.midiFileContent(Data(data.dropLast(6))), "a truncated track")
+        // Un temps compté en images (SMPTE) n'est pas lu comme des ticks.
+        var smpte = [UInt8](data)
+        smpte[12] = 0xE7
+        XCTAssertNil(Nucleus.midiFileContent(Data(smpte)))
+        // Une note jamais relâchée dure jusqu'à la fin de sa piste ; un fichier sans note se lit, vide.
+        var bytes: [UInt8] = Array("MThd".utf8) + [0, 0, 0, 6, 0, 0, 0, 1, 1, 0xE0]
+        let track: [UInt8] = [0, 0x90, 60, 100, 0x83, 0x60, 0xFF, 0x2F, 0]
+        bytes += Array("MTrk".utf8) + [0, 0, 0, UInt8(track.count)] + track
+        let open = try XCTUnwrap(Nucleus.midiFileContent(Data(bytes)))
+        XCTAssertEqual(open.notes, [Nucleus.MidiNote(tick: 0, lengthTicks: 480, pitch: 60, velocity: 100, channel: 1)])
+        XCTAssertEqual(Nucleus.noteName(60), "C3")
+        XCTAssertEqual(Nucleus.noteName(0), "C-2")
+        XCTAssertEqual(Nucleus.noteName(127), "G8")
+    }
 }

@@ -98,6 +98,12 @@ CHECKS = [
     ("arm", {"track": 0, "only": True}, [], "confirmation_required"),
     ("help", {"topic": "recipes"}, ["recipes", "count"], None),
     ("help", {"topic": "recipes", "recipe": "bounce_ready"}, ["steps"], None),
+    ("help", {"topic": "recipes", "recipe": "suno_to_logic"}, ["steps"], None),
+    ("help", {"topic": "operations"}, ["count", "domains", "rule"], None),
+    ("help", {"command": "import_stems"}, ["usage"], None),
+    ("region_notes", {"region": "nucleus-check-absent-region"}, [], "region_not_found|user_busy"),
+    ("audio_analyze", {"path": "/tmp/nucleus-check-absent.wav", "reference": "/tmp/nucleus-check-absent-2.wav"}, [], "file_not_found"),
+    ("import_stems", {"path": "/tmp/nucleus-check-absent-stems", "dry_run": True}, [], "file_not_found"),
     ("trace", {"limit": 3}, ["calls"], None),
 ]
 failed = 0

@@ -225,10 +225,14 @@ extension Nucleus {
             guard status == .success else {
                 return fail("select_refused", "Logic refused the selection (Accessibility error \(status.rawValue))")
             }
+            // « Prise » = la piste est sélectionnée SEULE (ou avec les sous-pistes de son Track Stack). Une piste déjà sélectionnée
+            // parmi d'autres passait pour prise, et le clic de secours n'était jamais tenté (mesuré le 06/12/2026 sur Logic 13 :
+            // après new_tracks {count: 2}, les deux pistes neuves restaient sélectionnées ensemble).
             var took = false
             for _ in 0..<(Logic.isVersion13OrLater ? 4 : 15) {
                 try? await Task.sleep(for: .milliseconds(100))
-                if let fresh = find().first, isSelected(fresh) { took = true; break }
+                if let fresh = find().first, isSelected(fresh),
+                   isStackMain(fresh) || Logic.trackHeaders(main).filter(isSelected).count == 1 { took = true; break }
             }
             // Logic 13 (mesuré le 15/11/2026) accepte l'écriture de la sélection sans erreur mais ne l'applique pas : ni la liste,
             // ni l'inspecteur ne changent. On clique alors l'en-tête lui-même, sur une zone vide (jamais un bouton : `exact`),

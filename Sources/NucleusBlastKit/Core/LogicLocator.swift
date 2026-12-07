@@ -291,4 +291,24 @@ enum Logic {
         infos.sort { $0.trackIndex != $1.trackIndex ? $0.trackIndex < $1.trackIndex : $0.startBar < $1.startBar }
         return (infos, trackHeaders(main).count, lanes)
     }
+
+    /// Le texte d'aide de chaque région visible, avec sa piste : Logic y écrit le début et la fin au tick près
+    /// (« Region starts at 1 bar and ends at 66 bars 2 beats 2 divisions 13 ticks »).
+    static func regionHelpTexts(_ main: AXUIElement) -> [(trackIndex: Int, help: String)] {
+        var out: [(trackIndex: Int, help: String)] = []
+        func walk(_ e: AXUIElement, _ depth: Int) {
+            if Nucleus.str(e, kAXRoleAttribute) == "AXLayoutArea", let index = trackIndex(fromLabel: Nucleus.str(e, kAXDescriptionAttribute)) {
+                for kid in Nucleus.children(e) where Nucleus.str(kid, kAXRoleAttribute) == "AXLayoutItem" {
+                    let help = Nucleus.str(kid, kAXHelpAttribute)
+                    if help.localizedCaseInsensitiveContains("region") { out.append((index, help)) }
+                }
+                return
+            }
+            guard depth > 0 else { return }
+            for c in Nucleus.children(e) { walk(c, depth - 1) }
+        }
+        let start = areas(main, "Tracks")
+        if start.isEmpty { walk(main, 12) } else { for zone in start { walk(zone, 11) } }
+        return out
+    }
 }

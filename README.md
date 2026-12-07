@@ -8,27 +8,60 @@ You say what you want, Logic does it, and the server reads back what Logic actua
 and it does not compose: the producer decides, the tool executes and checks.
 
 > Status: early release. Tested on one Mac, with Logic Pro 13.0 and Logic Pro 12.3.1 (Creator Studio edition),
-> macOS 26, and Logic's interface in English (48 / 48 read-only checks on both versions, 4 Dec 2026).
+> macOS 26, and Logic's interface in English (54 / 54 read-only checks on each, 7 Dec 2026). `import_stems`,
+> `region_notes` and decimal tempos have been tried on both: a 12-stem song on 13.0, one stem with its tempo map and
+> markers on 12.3.1.
 
 ## What it does
 
-One tool, `logic`, takes a `command` and its `params`. 87 commands in seven domains:
+One tool, `logic`, takes a `command` and its `params`. 89 commands in seven domains, 190 operations in all:
+one operation is one distinct request, and reading a control and setting it are two (171 when they count once).
+`help {topic: 'operations'}` lists every one of them, with the rule:
 
 | Domain | Commands |
 |---|---|
 | Start here | `help`, `batch`, `trace`, `support`, `health`, `project`, `app`, `project_audit`, `project_cleanup`, `tracks`, `track_select`, `track_stack`, `template` |
 | Transport, time and view | `transport`, `record`, `control_bar`, `goto`, `cycle`, `tempo`, `tempo_event`, `marker`, `zoom`, `panel` |
-| Tracks and regions | `new_tracks`, `track_delete`, `track_rename`, `track_duplicate`, `edit`, `track_sort`, `select`, `region_get`, `region_set`, `region_move`, `region_resize`, `region_menu`, `stem_split`, `automation_points`, `session_player`, `library`, `instrument`, `patch_save` |
+| Tracks and regions | `new_tracks`, `track_delete`, `track_rename`, `track_duplicate`, `edit`, `track_sort`, `select`, `region_get`, `region_notes`, `region_set`, `region_move`, `region_resize`, `region_menu`, `stem_split`, `automation_points`, `session_player`, `library`, `instrument`, `patch_save` |
 | Mixer and routing | `mixer`, `fader`, `pan`, `mute`, `solo`, `arm`, `input_monitoring`, `automation_mode`, `sends`, `send`, `send_level`, `output`, `input`, `strip_menu`, `strip_setting` |
 | Plug-ins | `insert`, `plugin_list`, `eq_band`, `open`, `close`, `view`, `params`, `set`, `options`, `preset_menu`, `preset`, `preset_save`, `sidechain` |
-| MIDI, import, bounce, export, measure | `midi`, `import_audio`, `import_midi`, `export_midi`, `sequence`, `bounce`, `audio_analyze`, `export_tracks` |
+| MIDI, import, bounce, export, measure | `midi`, `import_stems`, `import_audio`, `import_midi`, `export_midi`, `sequence`, `bounce`, `audio_analyze`, `export_tracks` |
 | Any menu, dialog, key command, gesture | `find`, `menu_list`, `menu`, `local_menu`, `context_menu`, `dialog`, `key_command`, `undo`, `redo`, `mouse` |
 
 `help {topic: 'recipes'}` gives the usual order of calls for common jobs (first look, audit and tidy, bounce, export stems,
-record a take, undo safely…). The same reads are offered as MCP resources: `logic://project`, `logic://tracks`,
+record a take, undo safely, turn a Suno song into a session…). The same reads are offered as MCP resources: `logic://project`, `logic://tracks`,
 `logic://mixer`, `logic://project/audit`, `logic://library`, `logic://recipes`… (17 in all).
 
 `help {}` gives one line per command; `help {command: "bounce"}` gives its parameters.
+
+## Works with Suno
+
+A song made with Suno becomes a Logic Pro session in one command.
+
+- **Stems in.** `import_stems` takes the stems (the .zip downloaded from Suno, a folder, or a list of files) and creates
+  one named audio track per stem, all starting at the same bar.
+- **Logic's grid follows the song.** Pass what Suno's audio analysis says about the song (`beats`, `sections`, `key`).
+  With `tempo: 'map'` the server writes a tempo map from the beats: as few tempo changes as keep every bar line within
+  10 ms of the downbeats Suno detected, even when the song's tempo moves or the music starts a little after the file
+  does. Each section becomes a marker at its bar.
+- **And back.** `bounce` renders a section of your project to a file you can hand to Suno for a cover or an extension;
+  what comes back is placed at the bar it came from.
+
+Five recipes give the order of calls: `suno_to_logic`, `logic_to_suno_and_back`, `replace_suno_drums`,
+`suno_midi_to_instruments`, `stems_mix`.
+`suno_midi_to_instruments` starts from the .mid file once it is on your Mac; exporting MIDI is a feature of Suno's own
+plans (their Premier plan, Dec 2026).
+
+Nucleus Blast itself contacts no server and holds no Suno login. Generating a song, splitting its stems and downloading
+them are done with Suno's own MCP connector or on suno.com, with your Suno account and your credits. Your agent holds
+both connectors; Nucleus Blast works on the files that are on your Mac. `import_stems` is not tied to Suno: stems from
+any service, DAW or stem splitter are imported the same way.
+
+Measured on 6 Dec 2026 (one Mac, Logic Pro 13.0): the 12 stems of a three-minute song, a tempo map of 9 tempo changes
+and 12 markers, in 101 seconds. The song's tempo moved between 119.4 and 121.3 BPM and its first downbeat came 210 ms
+after the start of the files; every region ended exactly where the tempo map said it should.
+
+Nucleus Blast is an independent project. It is not affiliated with, endorsed by or sponsored by Suno.
 
 ## The rules it keeps
 

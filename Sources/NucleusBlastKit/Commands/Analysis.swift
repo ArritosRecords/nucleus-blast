@@ -41,7 +41,7 @@ extension Nucleus {
     private static func round2(_ x: Double) -> Double { (x * 100).rounded() / 100 }
 
     static func audioAnalyzeCommand(params: [String: Value]) -> CallTool.Result {
-        let usage = "audio_analyze needs path (an audio file: WAV, AIFF, CAF, MP3, M4A…). Optional: spectrum: true, eq: true, "
+        let usage = "audio_analyze needs path (an audio file: WAV, AIFF, CAF, MP3, M4A…). Optional: spectrum: true, eq: true, reference: '/another file to compare with', "
             + "within: '/folder' (refuse a file outside it), max_seconds (default 900), and checks: min_duration_s, expected_duration_s, "
             + "max_duration_drift_s, min_file_size_bytes, max_peak_db, max_silence_ratio, near_silence_db, expected_sample_rate, expected_channels"
         let given = stringParam(params, "path", "file").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -58,6 +58,24 @@ extension Nucleus {
             let root = canonicalPath((within as NSString).expandingTildeInPath)
             guard root.hasPrefix("/"), root.count > 1 else { return fail("invalid_params", "within must be an absolute folder") }
             guard path.hasPrefix(root.hasSuffix("/") ? root : root + "/") else { return fail("outside_folder", "\(path) is not inside \(root): not read") }
+        }
+        // `reference` : un second fichier, comparé au premier (niveaux et équilibre des bandes). Contrôlé avant toute lecture.
+        var referencePath: String? = nil
+        if params["reference"] != nil || params["compare_to"] != nil {
+            let givenReference = stringParam(params, "reference", "compare_to").trimmingCharacters(in: .whitespacesAndNewlines)
+            guard givenReference.hasPrefix("/") || givenReference.hasPrefix("~") else {
+                return fail("invalid_params", "reference must be the absolute path of an audio file (or start with ~)")
+            }
+            let candidate = canonicalPath((givenReference as NSString).expandingTildeInPath)
+            var referenceIsDirectory: ObjCBool = false
+            guard fm.fileExists(atPath: candidate, isDirectory: &referenceIsDirectory) else { return fail("file_not_found", "no reference file at \(candidate)") }
+            guard !referenceIsDirectory.boolValue else { return fail("invalid_params", "\(candidate) is a folder: reference must be one audio file") }
+            if params["within"] != nil || params["output_root"] != nil {
+                let root = canonicalPath((within as NSString).expandingTildeInPath)
+                guard candidate.hasPrefix(root.hasSuffix("/") ? root : root + "/") else { return fail("outside_folder", "\(candidate) is not inside \(root): not read") }
+            }
+            guard candidate != path else { return fail("invalid_params", "reference is the file itself: give another file to compare it with") }
+            referencePath = candidate
         }
         var maxSeconds = 900.0
         if params["max_seconds"] != nil {
@@ -202,6 +220,68 @@ extension Nucleus {
                     }
                 }
             }
+        }
+        if let referencePath {
+            // Comparaison : les niveaux des deux fichiers, puis l'équilibre de leurs bandes, côte à côte.
+            let other: (channels: [[Float]], sampleRate: Double, bitDepth: Int, format: String)
+            let otherFrames: Int64
+            do {
+                otherFrames = try AVAudioFileLength(URL(fileURLWithPath: referencePath))
+                other = try AudioMeasure.read(URL(fileURLWithPath: referencePath), maxSeconds: maxSeconds)
+            } catch {
+                return fail("unreadable_audio", "the reference could not be read as audio: \(error.localizedDescription)")
+            }
+            let otherLevels = AudioMeasure.levels(other.channels, sampleRate: other.sampleRate)
+            let otherPeak = otherLevels.peakDb.max() ?? -.infinity
+            let otherRmsLinear = other.channels.isEmpty ? 0 : sqrt(otherLevels.rmsDb.map { $0.isFinite ? pow(10, $0 / 10) : 0 }.reduce(0, +) / Double(other.channels.count))
+            let otherRms = AudioMeasure.db(otherRmsLinear)
+            let otherDuration = Double(otherFrames) / other.sampleRate
+            func delta(_ a: Double, _ b: Double) -> Any { a.isFinite && b.isFinite ? round1(a - b) : NSNull() as Any }
+            var reference: [String: Any] = [
+                "path": referencePath, "sample_rate": Int(other.sampleRate), "channels": other.channels.count, "duration_s": round2(otherDuration),
+                "peak_db": round1(otherPeak), "rms_db": round1(otherRms),
+                "crest_db": otherPeak.isFinite && otherRms.isFinite ? round1(otherPeak - otherRms) : NSNull() as Any,
+                "lufs_integrated": otherLevels.lufs.map(round1) ?? NSNull() as Any,
+            ]
+            var difference: [String: Any] = [
+                "peak_db": delta(peak, otherPeak), "rms_db": delta(rms, otherRms), "crest_db": delta(peak - rms, otherPeak - otherRms),
+                "lufs": delta(levels.lufs ?? .nan, otherLevels.lufs ?? .nan), "duration_s": round2(duration - otherDuration),
+            ]
+            let mine = peak.isFinite ? AudioMeasure.averageSpectrum(read.channels) : []
+            let theirs = otherPeak.isFinite ? AudioMeasure.averageSpectrum(other.channels) : []
+            if mine.isEmpty || theirs.isEmpty {
+                o["toward_reference"] = [] as [Any]
+                o["toward_reference_note"] = "one of the two files is silent or shorter than 8192 samples: only the levels are compared"
+            } else {
+                // Une bande presque vide (moins d'un millionième de l'énergie) n'a pas de chiffre qui veuille dire quelque chose.
+                let floorDb = -60.0
+                let top = min(sampleRate, other.sampleRate) / 2
+                var rows: [[String: Any]] = [], moves: [[String: Any]] = []
+                for (a, b) in zip(AudioMeasure.bands(mine, sampleRate: sampleRate), AudioMeasure.bands(theirs, sampleRate: other.sampleRate)) where a.low < top {
+                    var row: [String: Any] = ["band": a.name, "from_hz": a.low, "to_hz": a.high,
+                                              "this_file_db": round1(max(a.db, floorDb)), "reference_db": round1(max(b.db, floorDb))]
+                    if a.db < floorDb, b.db < floorDb {
+                        row["difference_db"] = NSNull()
+                        row["note"] = "almost nothing in this band in either file"
+                    } else {
+                        let d = max(a.db, floorDb) - max(b.db, floorDb)
+                        row["difference_db"] = round1(d)
+                        if abs(d) >= 2 { moves.append(["band": a.name, "from_hz": a.low, "to_hz": a.high, "gain_db": round1(max(-6, min(6, -d)))]) }
+                    }
+                    rows.append(row)
+                }
+                difference["bands"] = rows
+                let centroid = AudioMeasure.centroid(mine, sampleRate: sampleRate), otherCentroid = AudioMeasure.centroid(theirs, sampleRate: other.sampleRate)
+                reference["spectral_centroid_hz"] = otherCentroid.rounded()
+                difference["spectral_centroid_hz"] = (centroid - otherCentroid).rounded()
+                o["toward_reference"] = moves
+                o["toward_reference_note"] = moves.isEmpty
+                    ? "no band is 2 dB or more away from the reference's balance: nothing to move on these grounds"
+                    : "broad moves that would bring this file's balance closer to the reference: the opposite of each difference of 2 dB or more, never beyond 6 dB. A starting point for eq_band on the track or the output, then listen: the ears decide. Loudness is a separate matter (difference.lufs)"
+            }
+            o["reference"] = reference
+            o["difference"] = difference
+            o["difference_note"] = "this file minus the reference: +2 means this file has 2 dB more. Band figures compare the BALANCE of each file (each band against that file's own 20 Hz-20 kHz total), not its level: read lufs, rms_db and peak_db for the level"
         }
         if !checks.isEmpty {
             o["checks"] = checks
